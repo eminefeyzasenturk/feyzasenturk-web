@@ -155,8 +155,11 @@ nav a[aria-current=page]{background:#fff;color:var(--co)}
 .info a,.info b{font-size:clamp(19px,2vw,23px);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
 form{display:grid;gap:14px}
 label{display:grid;gap:6px;font-weight:500;font-size:15px}
-input,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:6px;border:1.5px solid #ffffff55;background:#ffffff14;color:#fff;min-height:48px;width:100%}
+input,textarea,select{font:inherit;font-size:16px;padding:12px 14px;border-radius:6px;border:1.5px solid #ffffff55;background:#ffffff14;color:#fff;min-height:48px;width:100%}
 textarea{min-height:140px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(-45deg,transparent 50%,#fff 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+select option{color:#000;background:#fff}
+#kayit h2{font-size:clamp(32px,4vw,48px);margin-bottom:12px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--ac)}
 .note{font-size:15px;color:var(--pale);min-height:1.4em;margin:0}
@@ -413,7 +416,8 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
           <li><b>Workshoplar</b><span>Çanta dikimi gibi konulu atölye çalışmaları.</span></li>
         </ul>
         <div class="btns">
-          <a class="btn dark" href="https://www.instagram.com/feyzasenturkcom/" target="_blank" rel="noopener">Instagram'da takip et ↗</a>
+          <a class="btn dark" href="#atolye" data-j="kayit">Kursa kayıt ol</a>
+          <a class="btn ghost2" href="https://www.instagram.com/feyzasenturkcom/" target="_blank" rel="noopener">Instagram ↗</a>
           <a class="btn ghost2" href="https://www.google.com/maps/search/?api=1&amp;query=Sultan+Orhan+Mahallesi%2C+Gebze%2C+Kocaeli" target="_blank" rel="noopener">Yol tarifi ↗</a>
         </div>
       </div>
@@ -425,6 +429,38 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
         <small>Instagram</small>
         <a href="https://www.instagram.com/feyzasenturkcom/" target="_blank" rel="noopener">@feyzasenturkcom</a>
       </div>
+    </div>
+  </div>
+  <div class="band co" id="kayit">
+    <div class="wrap contact">
+      <div>
+        <h2>Kursa kayıt ol</h2>
+        <p class="dk-lead" style="color:#fff">Formu doldurun, "WhatsApp'tan gönder"e basın. Kayıt mesajınız hazır olarak açılır, göndermeniz yeterli.</p>
+        <ul class="info">
+          <li><small>Grup dersleri</small><b>Ayda 4 ders · 3 saat</b></li>
+          <li><small>Ders saatleri</small><b>10:00–13:00 veya 14:00–17:00</b></li>
+          <li><small>Telefon</small><a href="tel:+905516313863">+90 (551) 631 38 63</a></li>
+        </ul>
+      </div>
+      <form id="kf" novalidate>
+        <label>Ad Soyad<input id="k-ad" name="ad" autocomplete="name" required></label>
+        <label>Telefon<input id="k-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required></label>
+        <label>Kurs<select id="k-kurs" name="kurs" required>
+          <option value="">Seçin</option>
+          <option>Pratik Dikiş · Salı 10:00–13:00</option>
+          <option>Pratik Dikiş · Salı 14:00–17:00</option>
+          <option>Pratik Dikiş · Çarşamba 14:00–17:00</option>
+          <option>Pratik Dikiş · Cumartesi 10:00–13:00</option>
+          <option>Pratik Dikiş · Cumartesi 14:00–17:00</option>
+          <option>Özel ders</option>
+          <option>Workshop</option>
+        </select></label>
+        <label>Başlamak istediğim ay<select id="k-ay" name="ay"></select></label>
+        <label>Notunuz (isteğe bağlı)<textarea id="k-not" name="not" style="min-height:96px" placeholder="Daha önce dikiş deneyiminiz var mı?"></textarea></label>
+        <label class="chk"><input id="k-kvkk" name="kvkk" type="checkbox" required> Bilgilerimin kayıt için kullanılmasını kabul ediyorum.</label>
+        <div><button class="btn" type="submit">WhatsApp'tan gönder</button></div>
+        <p class="note" id="k-note" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -762,6 +798,18 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 
 // in-page jumps on Köşe Yazıları
 for(const a of $$('[data-j]')) a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.j)?.scrollIntoView({behavior:'smooth'})});
+
+// kayıt formu → WhatsApp
+{const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],d=new Date(),sel=$('#k-ay');
+ for(let i=0;i<4;i++){const x=new Date(d.getFullYear(),d.getMonth()+i,1);const o=document.createElement('option');o.textContent=AY[x.getMonth()]+' '+x.getFullYear();sel.append(o)}
+ sel.selectedIndex=d.getDate()>20?1:0;
+ $('#kf').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value.trim(),n=$('#k-note');
+  if(!v('k-ad')||v('k-tel').replace(/\D/g,'').length<10||!v('k-kurs')){n.textContent='Lütfen adınızı, telefonunuzu ve kursu eksiksiz girin.';return}
+  if(!$('#k-kvkk').checked){n.textContent='Devam etmek için onay kutusunu işaretleyin.';return}
+  const t=`Merhaba, kursa kayıt olmak istiyorum.\n\nAd Soyad: ${v('k-ad')}\nTelefon: ${v('k-tel')}\nKurs: ${v('k-kurs')}\nBaşlangıç: ${v('k-ay')}`+(v('k-not')?`\nNot: ${v('k-not')}`:'');
+  const url='https://wa.me/905516313863?text='+encodeURIComponent(t);
+  n.innerHTML='WhatsApp açılıyor. Açılmazsa <a href="'+url+'" target="_blank" rel="noopener" style="color:#fff">buraya dokunun</a>.';
+  location.href=url;});}
 
 // hamburger
 const hd=$('header'), mb=$('#mb');
