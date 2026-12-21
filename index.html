@@ -231,6 +231,21 @@ footer{background:#1d0f20;color:#dccbd8}
 .intro h2{font-size:clamp(28px,3.4vw,44px)}
 .lead2{font-size:clamp(17px,1.5vw,19px);margin:0}
 @media(max-width:760px){.intro{grid-template-columns:1fr}.paths a{min-height:0}}
+/* hamburger menü */
+header{position:sticky}
+.hd{flex-wrap:nowrap!important;position:relative}
+#mb{margin-left:auto;width:48px;height:48px;border:0;background:transparent;cursor:pointer;display:grid;place-content:center;gap:6px;padding:0}
+#mb i{display:block;width:28px;height:2px;background:#fff;transition:transform .25s,opacity .25s}
+header.open #mb i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+header.open #mb i:nth-child(2){opacity:0}
+header.open #mb i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+#nav{display:none!important;position:fixed;left:0;right:0;top:var(--hh,69px);bottom:0;margin:0!important;width:auto!important;background:#000;flex-direction:column;gap:0;overflow-y:auto;padding:clamp(16px,3vw,40px) max(5vw,16px) 40px;border-top:1px solid #ffffff2a}
+header.open #nav{display:flex!important}
+#nav a{font-size:clamp(28px,4.4vw,48px);font-weight:500;letter-spacing:-.02em;line-height:1.1;padding:14px 0;border-radius:0;border-bottom:1px solid #ffffff1f;background:transparent!important;color:#fff!important;max-width:1240px;width:100%;margin:0 auto}
+#nav a:hover{color:var(--ac)!important}
+#nav a[aria-current]{color:var(--pale)!important}
+#nav a[aria-current]::after{content:"  ·  buradasınız";font-size:.4em;letter-spacing:0;vertical-align:middle}
+body.lock{overflow:hidden}
 /* lightbox */
 #lb{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92vh}
 #lb::backdrop{background:#000d}
@@ -281,6 +296,7 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
 <header>
   <div class="hd">
     <a class="logo" href="#">feyzasentürk<small>Textile and Fashion Designer</small></a>
+    <button id="mb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     <nav id="nav" aria-label="Ana menü">
       <a href="#" data-v="home">Ana Sayfa</a>
       <a href="#projeler" data-v="projeler">Projeler</a>
@@ -791,13 +807,20 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 // in-page jumps on Köşe Yazıları
 for(const a of $$('[data-j]')) a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.j)?.scrollIntoView({behavior:'smooth'})});
 
+// hamburger
+const hd=$('header'), mb=$('#mb');
+const setMenu=o=>{hd.classList.toggle('open',o);document.body.classList.toggle('lock',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç');document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')};
+mb.addEventListener('click',()=>setMenu(!hd.classList.contains('open')));
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
 // routing on plain #name
 const views=$$('.view').map(v=>v.id.slice(2));
 function show(){
   let h=location.hash.slice(1); if(h==='sempozyum'||h==='makaleler') h='akademik'; if(!views.includes(h)) h='home';
   for(const v of $$('.view')) v.classList.toggle('on',v.id==='v-'+h);
   for(const a of $$('#nav a')) a.toggleAttribute('aria-current',a.dataset.v===h), a.dataset.v===h&&a.setAttribute('aria-current','page');
-  const cur=$('#nav a[aria-current]'); cur?.scrollIntoView({block:'nearest',inline:'nearest'});
+  
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show);
