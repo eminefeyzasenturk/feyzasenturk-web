@@ -212,6 +212,9 @@ footer{background:#1d0f20;color:#dccbd8}
 #v-akademik .art{max-width:860px}
 #v-akademik .art h2,#v-akademik .work h3{font-size:clamp(28px,3.4vw,42px);margin-bottom:18px}
 
+.hero.solo{grid-template-columns:minmax(0,1fr);max-width:1240px}
+.hero.solo>div{max-width:none}
+.hero.solo h1{font-size:clamp(56px,10vw,150px)}
 /* lightbox */
 #lb{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92vh}
 #lb::backdrop{background:#000d}
@@ -280,7 +283,7 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
 <!-- ============ ANA SAYFA ============ -->
 <section class="view" id="v-home">
   <div class="band co">
-    <div class="wrap hero">
+    <div class="wrap hero solo">
       <div>
         <h1>Feyza <em>Şentürk</em></h1>
         <p class="who">Tekstil · Moda · Sanat · Teknoloji</p>
@@ -291,7 +294,6 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
           <a class="btn ghost" href="#iletisim">Benimle İletişime Geçin</a>
         </div>
       </div>
-      <figure class="portre"><img src="img/portre.jpeg" alt="Feyza Şentürk atölyesinde, dokuma çalışmaları ve çizimlerinin önünde"></figure>
     </div>
   </div>
 
