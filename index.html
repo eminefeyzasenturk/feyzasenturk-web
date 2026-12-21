@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feyza Şentürk</title>
-<meta name="claude:search" content="Tekstil, moda, sanat ve teknolojinin kesişiminde çalışan bir tasarımcının kişisel portfolyo sitesi. Projeler, sanat çalışmaları, akademik çalışmalar (tez, makale, sempozyum), tasarımcının dikiş ve moda eğitimi verdiği atölye, kurduğu giyilebilir teknoloji şirketi ve akıllı ısıtma çantası projesi, sempozyum, makale, giyilebilir teknoloji projeleri, köşe yazıları, hakkında ve iletişim sayfaları var. Siyah ve beyaz geniş alanlar, keskin köşeler, sade grotesk başlıklar ve tek bir kırmızı nokta vurgusuyla, bir sanat galerisi havasında, büyük görsellerle düzenlenmiş modern bir tasarım.">
+<meta name="claude:search" content="Tekstil, moda, sanat ve teknolojinin kesişiminde çalışan bir tasarımcının kişisel portfolyo sitesi. Ana sayfada yalnızca isim ve üç ana alan; projeler, sanat çalışmaları, akademik çalışmalar (tez, makale, sempozyum), tasarımcının dikiş ve moda eğitimi verdiği atölye, kurduğu giyilebilir teknoloji şirketi ve akıllı ısıtma çantası projesi, sempozyum, makale, giyilebilir teknoloji projeleri, köşe yazıları, hakkında ve iletişim sayfaları var. Siyah ve beyaz geniş alanlar, keskin köşeler, sade grotesk başlıklar ve tek bir kırmızı nokta vurgusuyla, bir sanat galerisi havasında, büyük görsellerle düzenlenmiş modern bir tasarım.">
 <meta name="description" content="Feyza Şentürk — tekstil, moda, sanat ve teknolojinin kesişiminde çalışan disiplinlerarası tasarımcı.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,6 +246,9 @@ header.open #nav{display:flex!important}
 #nav a[aria-current]{color:var(--pale)!important}
 #nav a[aria-current]::after{content:"  ·  buradasınız";font-size:.4em;letter-spacing:0;vertical-align:middle}
 body.lock{overflow:hidden}
+#v-home>.band.co{min-height:calc(100svh - var(--hh,69px));display:flex;align-items:center}
+#v-home>.band.co>.wrap{width:100%}
+.q2{color:var(--ink);font-size:clamp(24px,2.6vw,34px);margin:1.4em 0 0}.q2::before{color:var(--ac)!important}
 /* lightbox */
 #lb{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92vh}
 #lb::backdrop{background:#000d}
@@ -301,6 +304,7 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
       <a href="#" data-v="home">Ana Sayfa</a>
       <a href="#projeler" data-v="projeler">Projeler</a>
       <a href="#sanat" data-v="sanat">Sanat</a>
+      <a href="#atolye" data-v="atolye">Atölye</a>
       <a href="#akademik" data-v="akademik">Akademik</a>
       <a href="#giyilebilir-teknolojiler" data-v="giyilebilir-teknolojiler">Giyilebilir Teknolojiler</a>
       <a href="#kose-yazilari" data-v="kose-yazilari">Köşe Yazıları</a>
@@ -321,118 +325,20 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
         <p class="role" aria-hidden="true"></p>
         <div class="paths">
           <a href="#projeler"><small>Tasarım ve sanat</small><b>Koleksiyonlar, dokuma ve sanat çalışmaları</b><span>Projeleri gör →</span></a>
-          <a href="#" data-j="akademi"><small>Eğitim</small><b>Feyza Şentürk Akademi'de dikiş, moda ve tasarım dersleri</b><span>Atölyeyi gör →</span></a>
+          <a href="#atolye"><small>Eğitim</small><b>Feyza Şentürk Akademi'de dikiş, moda ve tasarım dersleri</b><span>Atölyeyi gör →</span></a>
           <a href="#giyilebilir-teknolojiler"><small>Giyilebilir teknoloji</small><b>Dokukod ve Thermora akıllı ısıtma çantası</b><span>Girişimi gör →</span></a>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="band">
-    <div class="wrap">
-      <div class="intro"><h2>Bir Üretim Alanı Olarak Tasarım</h2><p class="lead2">Tekstil, moda, sanat ve teknolojinin kesişiminde çalışıyor; üretim sürecini araştırma, deney ve keşif alanı olarak ele alıyorum. Malzemenin olanaklarını, bedenle kurduğu ilişkiyi ve farklı disiplinlerin bir araya geldiği noktaları araştırarak projeler geliştiriyorum. Her çalışmada tasarımın yalnızca ortaya çıkan sonuçla değil, düşünme ve üretme sürecinin kendisiyle de anlam kazandığına inanıyorum.</p></div>
-      <div class="sh"><h2>Disiplinlerarası Projeler</h2><a class="more" href="#projeler">Tüm projeler →</a></div>
-      <div class="pgrid">
-        <a class="pcard" href="#projeler">
-          <div class="im"><img src="img/06.jpeg" alt="Reincarnation projesinden kolaj" loading="lazy"></div>
-          <h3>Reincarnation</h3>
-          <p class="sub">Sanat, moda ve görsel anlatı / 2025</p>
-          <p>"Reincarnation", dönüşüm, beden ve yeniden var oluş kavramları üzerinden şekillenen disiplinlerarası bir proje. Moda, görsel sanat ve malzeme araştırmalarını bir araya getirerek çok katmanlı bir anlatı oluşturuyor.</p>
-        </a>
-        <a class="pcard" href="#projeler">
-          <div class="im"><img src="img/38.jpeg" alt="Ham ve Yapay Arasında koleksiyonundan kırmızı tasarım ve teknik çizimler" loading="lazy"></div>
-          <h3>Ham ve Yapay Arasında</h3>
-          <p class="sub">Moda, dijital üretim ve malzeme araştırması / 2025</p>
-          <p>Hayvansal dokuların mikroskobik yüzeylerinden elde edilen organik biçimleri dijitalleştirerek yapay formlara dönüştüren bu proje, doğal ve teknolojik olan arasındaki ilişkiyi araştırıyor. Taratılan yüzeylerin dijital ortamda yeniden yorumlanmasıyla oluşan formlar, giyilebilir strüktürlere uyarlanarak beden üzerinde yeni bir estetik dil oluşturuyor.</p>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <div class="band tint">
-    <div class="wrap two">
-      <div>
-        <div class="sh"><h2>Eğitim</h2></div>
-        <ul class="rows">
-          <li><b>Okan Üniversitesi</b><span>Tekstil ve Moda Tasarımı, Tezli Yüksek Lisans</span></li>
-          <li><b>Marmara Üniversitesi</b><span>Geleneksel Türk Sanatları, Tezli Yüksek Lisans</span></li>
-        </ul>
-      </div>
-      <div>
-        <div class="sh"><h2>Kurslar</h2></div>
-        <ul class="rows">
-          <li><b>Sanat ve Teknoloji</b><span>Dijital üretim, yapay formlar ve disiplinlerarası tasarım araştırmaları.</span></li>
-          <li><b>Tekstil ve Moda Araştırmaları</b><span>Malzeme, yüzey, beden ve giyilebilir tasarım üzerine çalışmalar.</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="band co">
-    <div class="wrap">
-      <p class="quote">Araştırma sürecinde ortaya çıkan kavramları çizim, dijital üretim, tekstil yüzeyleri ve giyilebilir formlar aracılığıyla somutlaştırıyorum.</p>
-    </div>
-  </div>
-
-  <div class="band ak-band" id="akademi">
-    <div class="wrap dk-in">
-      <div>
-        <p class="kicker">Atölyem</p>
-        <h2>Feyza Şentürk Akademi</h2>
-        <p class="sub">Dikiş · Moda · Tasarım Eğitimleri</p>
-        <p class="dk-lead">Gebze'deki atölyemde dikiş, moda ve tasarım eğitimleri veriyorum.</p>
-        <ul class="rows">
-          <li><b>Grup dersleri</b><span>Haftalık programla yetişkinlere pratik dikiş kursu.</span></li>
-          <li><b>Özel dersler</b><span>Programdaki boş saatlerde birebir eğitim.</span></li>
-          <li><b>Workshoplar</b><span>Çanta dikimi gibi konulu atölye çalışmaları.</span></li>
-        </ul>
-        <div class="btns">
-          <a class="btn dark" href="https://www.instagram.com/feyzasenturkcom/" target="_blank" rel="noopener">Instagram'da takip et ↗</a>
-          <a class="btn ghost2" href="https://www.google.com/maps/search/?api=1&amp;query=Sultan+Orhan+Mahallesi%2C+Gebze%2C+Kocaeli" target="_blank" rel="noopener">Yol tarifi ↗</a>
-        </div>
-      </div>
-      <div class="addr">
-        <small>Adres</small>
-        <b>Sultan Orhan Mahallesi<br>Gebze, Kocaeli</b>
-        <small>Telefon</small>
-        <a href="tel:+905516313863">+90 (551) 631 38 63</a>
-        <small>Instagram</small>
-        <a href="https://www.instagram.com/feyzasenturkcom/" target="_blank" rel="noopener">@feyzasenturkcom</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="band dk">
-    <div class="wrap dk-in">
-      <div>
-        <p class="kicker">Girişimim</p>
-        <h2>Dokukod</h2>
-        <p class="sub">Dokukod Giyilebilir Teknolojiler A.Ş. · Kurucu</p>
-        <p class="dk-lead">Tekstil ile elektroniği tek üründe buluşturuyoruz.</p>
-        <p>Dokukod Giyilebilir Teknolojiler A.Ş., ısıtma, sensör ve batarya teknolojilerini tekstil ürünlerine yerleştirerek güvenli ve sertifikalı akıllı ürünler geliştirir. İlk ürünümüz Thermora: bebek mamasını ve yemeği, prize gerek kalmadan doğru sıcaklıkta ısıtan, şarj edilebilir bir taşıma çantası.</p>
-        <div class="btns">
-          <a class="btn dark" href="https://www.dokukod.com" target="_blank" rel="noopener">dokukod.com ↗</a>
-          <a class="btn ghost2" href="#giyilebilir-teknolojiler">Thermora'yı incele</a>
-        </div>
-      </div>
-      <a class="dk-img" href="#giyilebilir-teknolojiler"><img src="img/thermora-t1.jpeg" alt="Thermora akıllı ısıtma çantası, konsept görsel" loading="lazy"></a>
-    </div>
-  </div>
-
-  <div class="band">
-    <div class="wrap">
-      <div class="sh"><h2>Keşfedin</h2></div>
-      <div class="tiles" id="tiles"></div>
-    </div>
-  </div>
-
-  <div class="band co" id="home-contact"></div>
 </section>
 
 <!-- ============ PROJELER ============ -->
 <section class="view" id="v-projeler">
   <div class="band co ph"><div class="wrap"><h1>Projeler</h1></div></div>
   <div class="band"><div class="wrap">
+      <div class="intro"><h2>Bir Üretim Alanı Olarak Tasarım</h2><p class="lead2">Tekstil, moda, sanat ve teknolojinin kesişiminde çalışıyor; üretim sürecini araştırma, deney ve keşif alanı olarak ele alıyorum. Malzemenin olanaklarını, bedenle kurduğu ilişkiyi ve farklı disiplinlerin bir araya geldiği noktaları araştırarak projeler geliştiriyorum. Her çalışmada tasarımın yalnızca ortaya çıkan sonuçla değil, düşünme ve üretme sürecinin kendisiyle de anlam kazandığına inanıyorum.</p></div>
     <article class="work">
       <div class="txt">
         <span class="yr">2025</span>
@@ -492,6 +398,37 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
   </div></div>
 </section>
 
+<!-- ============ ATÖLYE ============ -->
+<section class="view" id="v-atolye">
+  <div class="band co ph"><div class="wrap"><h1>Atölye</h1></div></div>
+  <div class="band ak-band">
+    <div class="wrap dk-in">
+      <div>
+        <h2>Feyza Şentürk Akademi</h2>
+        <p class="sub">Dikiş · Moda · Tasarım Eğitimleri</p>
+        <p class="dk-lead">Gebze'deki atölyemde dikiş, moda ve tasarım eğitimleri veriyorum.</p>
+        <ul class="rows">
+          <li><b>Grup dersleri</b><span>Haftalık programla yetişkinlere pratik dikiş kursu.</span></li>
+          <li><b>Özel dersler</b><span>Programdaki boş saatlerde birebir eğitim.</span></li>
+          <li><b>Workshoplar</b><span>Çanta dikimi gibi konulu atölye çalışmaları.</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn dark" href="https://www.instagram.com/feyzasenturkcom/" target="_blank" rel="noopener">Instagram'da takip et ↗</a>
+          <a class="btn ghost2" href="https://www.google.com/maps/search/?api=1&amp;query=Sultan+Orhan+Mahallesi%2C+Gebze%2C+Kocaeli" target="_blank" rel="noopener">Yol tarifi ↗</a>
+        </div>
+      </div>
+      <div class="addr">
+        <small>Adres</small>
+        <b>Sultan Orhan Mahallesi<br>Gebze, Kocaeli</b>
+        <small>Telefon</small>
+        <a href="tel:+905516313863">+90 (551) 631 38 63</a>
+        <small>Instagram</small>
+        <a href="https://www.instagram.com/feyzasenturkcom/" target="_blank" rel="noopener">@feyzasenturkcom</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ AKADEMİK ============ -->
 <section class="view" id="v-akademik">
   <div class="band co ph"><div class="wrap">
@@ -536,6 +473,21 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
 <!-- ============ GİYİLEBİLİR TEKNOLOJİLER ============ -->
 <section class="view" id="v-giyilebilir-teknolojiler">
   <div class="band co ph"><div class="wrap"><h1>Giyilebilir Teknolojiler</h1></div></div>
+  <div class="band dk">
+    <div class="wrap dk-in">
+      <div>
+        <p class="kicker">Girişimim</p>
+        <h2>Dokukod</h2>
+        <p class="sub">Dokukod Giyilebilir Teknolojiler A.Ş. · Kurucu</p>
+        <p class="dk-lead">Tekstil ile elektroniği tek üründe buluşturuyoruz.</p>
+        <p>Dokukod Giyilebilir Teknolojiler A.Ş., ısıtma, sensör ve batarya teknolojilerini tekstil ürünlerine yerleştirerek güvenli ve sertifikalı akıllı ürünler geliştirir. İlk ürünümüz Thermora: bebek mamasını ve yemeği, prize gerek kalmadan doğru sıcaklıkta ısıtan, şarj edilebilir bir taşıma çantası.</p>
+        <div class="btns">
+          <a class="btn dark" href="https://www.dokukod.com" target="_blank" rel="noopener">dokukod.com ↗</a>
+        </div>
+      </div>
+      <a class="dk-img" href="https://www.dokukod.com" target="_blank" rel="noopener"><img src="img/thermora-t1.jpeg" alt="Thermora akıllı ısıtma çantası, konsept görsel" loading="lazy"></a>
+    </div>
+  </div>
   <div class="band"><div class="wrap">
     <article class="thermo">
       <div class="th-head">
@@ -688,8 +640,27 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
       <p>Üretim pratiğim, yalnızca bir giysi ya da nesne ortaya koymaya değil; malzemenin taşıdığı anlamı, bedenle kurduğu ilişkiyi ve farklı üretim biçimlerinin bir araya gelme ihtimallerini araştırmaya odaklanıyor. Tekstil ve moda tasarımını görsel sanatlar, geleneksel üretim teknikleri ve dijital teknolojilerle birlikte düşünerek deneysel projeler geliştiriyorum.</p>
       <p>Çalışmalarımda bazen bir malzemenin yüzeyini, bazen bedenin dönüşümünü, bazen de doğal ve yapay arasındaki ilişkiyi merkezime alıyorum. Araştırma sürecini üretimin ayrılmaz bir parçası olarak görüyor; fikirlerin yazı, görsel anlatı, sanat eseri, tekstil yüzeyi veya giyilebilir bir forma dönüşebileceği farklı yolları keşfediyorum.</p>
       <p>Bu nedenle pratiğim tek bir alana ait değil. Dikilmiş ürünlerden deneysel tekstil çalışmalarına, disiplinlerarası sanat projelerinden makale ve köşe yazılarına kadar uzanan üretimlerimde ortak olan şey; araştırmak, sorgulamak ve yeni ifade biçimleri geliştirmek.</p>
+      <p class="quote q2">Araştırma sürecinde ortaya çıkan kavramları çizim, dijital üretim, tekstil yüzeyleri ve giyilebilir formlar aracılığıyla somutlaştırıyorum.</p>
     </div>
   </div></div>
+  <div class="band tint">
+    <div class="wrap two">
+      <div>
+        <div class="sh"><h2>Eğitim</h2></div>
+        <ul class="rows">
+          <li><b>Okan Üniversitesi</b><span>Tekstil ve Moda Tasarımı, Tezli Yüksek Lisans</span></li>
+          <li><b>Marmara Üniversitesi</b><span>Geleneksel Türk Sanatları, Tezli Yüksek Lisans</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sh"><h2>Kurslar</h2></div>
+        <ul class="rows">
+          <li><b>Sanat ve Teknoloji</b><span>Dijital üretim, yapay formlar ve disiplinlerarası tasarım araştırmaları.</span></li>
+          <li><b>Tekstil ve Moda Araştırmaları</b><span>Malzeme, yüzey, beden ve giyilebilir tasarım üzerine çalışmalar.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ İLETİŞİM ============ -->
@@ -760,25 +731,10 @@ for(const g of $$('[data-g]')){
   g.innerHTML=g.dataset.g.split(',').map((n,i)=>`<button type="button" aria-label="${t} — görseli büyüt"><img src="img/${n}.jpeg" alt="${t} ${i+1}" loading="lazy"></button>`).join('');
 }
 
-// explore tiles
-const tiles=[['sanat','Sanat','20'],['giyilebilir-teknolojiler','Giyilebilir Teknolojiler','62'],['akademik','Akademik','78'],['kose-yazilari','Köşe Yazıları','72'],['hakkimizda','Hakkımızda','portre']];
-$('#tiles').innerHTML=tiles.map(([h,l,n])=>`<a class="tile" href="#${h}"><img src="img/${n}.jpeg" alt="" loading="lazy"><span>${l}</span></a>`).join('');
 
 // footer nav
 $('#fnav').innerHTML=$$('#nav a').map(a=>`<li><a href="${a.getAttribute('href')}">${a.textContent}</a></li>`).join('');
 
-// home contact (short form, same as original home page)
-$('#home-contact').innerHTML=`<div class="wrap contact">
-  <div><h2>Benimle İletişime Geçin.</h2>
-  <ul class="info"><li><small>Telefon</small><a href="tel:+905516313863">+90 (551) 631 38 63</a></li>
-  <li><small>E-posta</small><a href="mailto:feyzasenturkofficial@gmail.com">feyzasenturkofficial@gmail.com</a></li></ul></div>
-  <form id="f1" novalidate>
-    <label>İsim Soyisim<input id="f1-ad" name="ad" autocomplete="name" required></label>
-    <label>Mail Adresiniz<input id="f1-mail" name="mail" type="email" autocomplete="email" required></label>
-    <label>Mesaj<textarea id="f1-msg" name="msg" required></textarea></label>
-    <div><button class="btn" type="submit">Gönder</button></div>
-    <p class="note" aria-live="polite"></p>
-  </form></div>`;
 
 // forms → open e-mail app with prefilled message
 for(const f of $$('form')){
