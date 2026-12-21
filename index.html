@@ -220,6 +220,17 @@ footer{background:#1d0f20;color:#dccbd8}
 .addr small{color:var(--pale);font-size:14px;margin-top:14px}.addr small:first-child{margin-top:0}
 .addr b,.addr a{font-size:clamp(20px,2.2vw,28px);font-weight:500;line-height:1.25;text-decoration:none;letter-spacing:-.01em;overflow-wrap:anywhere}
 .addr a:hover{text-decoration:underline}
+.role{font-size:clamp(20px,2.4vw,30px);font-weight:500;letter-spacing:-.01em;margin:14px 0 clamp(32px,5vw,56px);color:#fff}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:#ffffff40;border:1px solid #ffffff40}
+.paths a{display:grid;gap:10px;align-content:start;background:#000;padding:clamp(20px,2.4vw,32px);text-decoration:none;min-height:180px}
+.paths small{color:var(--pale);font-size:14px}
+.paths b{font-size:clamp(19px,1.8vw,23px);font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.paths span{margin-top:auto;font-weight:600;font-size:15px}
+.paths a:hover{background:#151515}.paths a:hover span{color:var(--ac)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,64px);padding-bottom:clamp(40px,6vw,88px);margin-bottom:clamp(40px,6vw,88px);border-bottom:1px solid var(--line)}
+.intro h2{font-size:clamp(28px,3.4vw,44px)}
+.lead2{font-size:clamp(17px,1.5vw,19px);margin:0}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.paths a{min-height:0}}
 /* lightbox */
 #lb{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92vh}
 #lb::backdrop{background:#000d}
@@ -291,12 +302,11 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
     <div class="wrap hero solo">
       <div>
         <h1>Feyza <em>Şentürk</em></h1>
-        <p class="who">Tekstil · Moda · Sanat · Teknoloji</p>
-        <h2>Bir Üretim Alanı Olarak Tasarım</h2>
-        <p>Tekstil, moda, sanat ve teknolojinin kesişiminde çalışıyor; üretim sürecini araştırma, deney ve keşif alanı olarak ele alıyorum. Malzemenin olanaklarını, bedenle kurduğu ilişkiyi ve farklı disiplinlerin bir araya geldiği noktaları araştırarak projeler geliştiriyorum. Her çalışmada tasarımın yalnızca ortaya çıkan sonuçla değil, düşünme ve üretme sürecinin kendisiyle de anlam kazandığına inanıyorum.</p>
-        <div class="btns">
-          <a class="btn" href="#projeler">Projeler</a>
-          <a class="btn ghost" href="#iletisim">Benimle İletişime Geçin</a>
+        <p class="role">Tekstil ve moda tasarımcısı</p>
+        <div class="paths">
+          <a href="#projeler"><small>Tasarım ve sanat</small><b>Koleksiyonlar, dokuma ve sanat çalışmaları</b><span>Projeleri gör →</span></a>
+          <a href="#" data-j="akademi"><small>Eğitim</small><b>Feyza Şentürk Akademi'de dikiş, moda ve tasarım dersleri</b><span>Atölyeyi gör →</span></a>
+          <a href="#giyilebilir-teknolojiler"><small>Giyilebilir teknoloji</small><b>Dokukod ve Thermora akıllı ısıtma çantası</b><span>Girişimi gör →</span></a>
         </div>
       </div>
     </div>
@@ -304,6 +314,7 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
 
   <div class="band">
     <div class="wrap">
+      <div class="intro"><h2>Bir Üretim Alanı Olarak Tasarım</h2><p class="lead2">Tekstil, moda, sanat ve teknolojinin kesişiminde çalışıyor; üretim sürecini araştırma, deney ve keşif alanı olarak ele alıyorum. Malzemenin olanaklarını, bedenle kurduğu ilişkiyi ve farklı disiplinlerin bir araya geldiği noktaları araştırarak projeler geliştiriyorum. Her çalışmada tasarımın yalnızca ortaya çıkan sonuçla değil, düşünme ve üretme sürecinin kendisiyle de anlam kazandığına inanıyorum.</p></div>
       <div class="sh"><h2>Disiplinlerarası Projeler</h2><a class="more" href="#projeler">Tüm projeler →</a></div>
       <div class="pgrid">
         <a class="pcard" href="#projeler">
@@ -347,7 +358,7 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
     </div>
   </div>
 
-  <div class="band ak-band">
+  <div class="band ak-band" id="akademi">
     <div class="wrap dk-in">
       <div>
         <p class="kicker">Atölyem</p>
