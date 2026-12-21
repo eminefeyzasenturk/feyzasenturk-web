@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feyza Şentürk</title>
+<meta name="claude:search" content="Tekstil, moda, sanat ve teknolojinin kesişiminde çalışan bir tasarımcının kişisel portfolyo sitesi. Projeler, sanat çalışmaları, akademik çalışmalar (tez, makale, sempozyum), tasarımcının kurduğu giyilebilir teknoloji şirketi ve akıllı ısıtma çantası projesi, sempozyum, makale, giyilebilir teknoloji projeleri, köşe yazıları, hakkında ve iletişim sayfaları var. Siyah ve beyaz geniş alanlar, keskin köşeler, sade grotesk başlıklar ve tek bir kırmızı nokta vurgusuyla, bir sanat galerisi havasında, büyük görsellerle düzenlenmiş modern bir tasarım.">
+<meta name="description" content="Feyza Şentürk — tekstil, moda, sanat ve teknolojinin kesişiminde çalışan disiplinlerarası tasarımcı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fcf8f7,#150d18);
+--ink:light-dark(#1d1220,#f3e9f0);
+--soft:light-dark(#5e5060,#c4b3c2);
+--line:light-dark(#eadde2,#33243a);
+--tint:light-dark(#f6e8ec,#221627);
+--co:light-dark(#3a1d3c,#251329);
+--co-ink:#ffffff;
+--ac:light-dark(#e57aa0,#f39ab9);--pale:#ecd7e6;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic}
+h1{font-size:clamp(56px,9vw,124px);line-height:.92}
+h2{font-size:clamp(36px,4.6vw,58px)}
+h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.co{background:var(--co);color:var(--co-ink)}
+.tint{background:var(--tint)}
+.sub{color:var(--soft);font-weight:500;margin:.6em 0 1.1em}
+.co .sub{color:var(--pale)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--co);color:#fff;border-bottom:1px solid #ffffff22}
+.hd{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px)}
+.logo{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:28px;line-height:1;text-decoration:none;white-space:nowrap}
+.logo small{display:block;font:500 12px/1.4 "Inter Tight",sans-serif;opacity:.75;margin-top:2px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover{background:#ffffff1f}
+nav a[aria-current=page]{background:#fff;color:var(--co)}
+@media(max-width:900px){.hd{flex-wrap:wrap;gap:6px}nav{margin-left:0;width:100%;margin-inline:-12px}}
+
+/* views */
+.view{display:none}.view.on{display:block}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .who{font-size:clamp(16px,1.6vw,19px);font-weight:500;color:var(--pale);margin:18px 0 34px}
+.hero h2{font-size:clamp(28px,3vw,38px);font-style:italic;margin-bottom:14px}
+.hero h2::before{content:"";display:inline-block;width:.9em;height:3px;background:var(--ac);vertical-align:middle;margin-right:.4em}
+.collage{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));aspect-ratio:1/1;gap:10px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 18px 40px -18px #0008}
+.collage .a{grid-area:1/1/5/5;transform:rotate(-3deg)}.collage .b{grid-area:3/4/7/7;border:6px solid var(--co);transform:rotate(4deg)}.collage .c{grid-area:5/1/7/3;transform:rotate(-1.5deg)}
+.collage::before{content:"";grid-area:1/3/4/7;background:var(--ac);border-radius:50%;opacity:.9}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--ac);color:#1d1220;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:focus-visible,nav a:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+/* section heads */
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.sh h2::after,.ph h1::after{content:".";color:var(--ac)}
+.more{font-weight:700;text-decoration:none;color:var(--ac)}
+
+/* project cards */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px)}
+.pcard{display:block;text-decoration:none}
+.pcard .im{aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--tint)}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pcard:hover img{transform:scale(1.04)}
+.pcard h3{margin-top:18px;font-size:clamp(32px,3.4vw,44px)}
+.pcard .im{border-radius:200px 200px 4px 4px}
+.pcard .sub{margin:.4em 0 .7em}
+.pcard p{color:var(--soft)}
+
+/* edu */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(28px,4vw,64px)}
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rows li{padding:20px 0;border-bottom:1px solid var(--line)}
+.rows b{display:block;font:400 28px/1.15 "Instrument Serif",Georgia,serif}
+.rows span{color:var(--soft)}
+
+.quote{font:italic 400 clamp(32px,4.4vw,60px)/1.1 "Instrument Serif",Georgia,serif;max-width:26ch;margin:0}
+.quote::before{content:"“";display:block;color:var(--ac);font-size:2.2em;line-height:.6;margin-bottom:.15em}
+
+/* explore tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.tile{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:4px;text-decoration:none;color:#fff;background:#222}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.05)}
+.tile span{position:absolute;inset:auto 0 0 0;padding:48px 16px 16px;font:italic 400 30px/1.05 "Instrument Serif",Georgia,serif;background:linear-gradient(transparent,#2a102ccc)}
+
+/* page header */
+.ph{padding-block:clamp(36px,5vw,72px)}
+.ph h1{font-size:clamp(52px,8vw,108px)}
+.ph p{margin-top:18px;color:var(--pale);font-size:18px}
+
+/* work block */
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--line)}
+.work:first-child{border-top:0;padding-top:0}
+.work.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.work.flip .txt{order:2}
+.work .yr{display:inline-block;background:var(--ac);color:#1d1220;font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.work h3{font-size:clamp(38px,4.6vw,60px);margin-bottom:6px}
+.work h4{font-size:18px;margin:1.4em 0 .5em;font-weight:700}
+@media(max-width:820px){.work,.work.flip{grid-template-columns:1fr}.work.flip .txt{order:0}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;align-content:start}
+.gal.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.gal.one{grid-template-columns:1fr}
+.gal button{padding:0;border:0;background:var(--tint);cursor:zoom-in;border-radius:4px;overflow:hidden;aspect-ratio:1/1}
+.gal.free button{aspect-ratio:auto}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal button:hover img{transform:scale(1.04)}
+
+/* article */
+.art{max-width:760px;margin:0 auto}
+.art h2{font-size:clamp(36px,4.6vw,56px);margin-bottom:8px}
+.art h3{font-size:22px;margin:1.6em 0 .5em}
+.art p{max-width:none}
+.art figure{margin:0 0 28px}
+.art figure button{width:100%}
+.art ul{padding-left:1.2em;margin:0 0 1em}
+.art li{margin:.2em 0}
+.art + .art{margin-top:clamp(48px,6vw,88px);padding-top:clamp(40px,5vw,72px);border-top:2px solid var(--ink)}
+.kicker{color:var(--ac);font-weight:700;margin-bottom:8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{text-decoration:none;font-weight:500;padding:9px 16px;border-radius:999px;background:#ffffff1f;color:#fff}
+.toc a:hover{background:#fff;color:var(--co)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about img{border-radius:4px;width:100%}
+.about .lead{font:italic 400 clamp(28px,3vw,40px)/1.15 "Instrument Serif",Georgia,serif;margin-bottom:1.1em}
+.about img{border-radius:999px 999px 4px 4px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about img{max-width:420px}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+.info{list-style:none;padding:0;margin:24px 0}
+.info li{padding:14px 0;border-top:1px solid #ffffff33}
+.info small{display:block;color:var(--pale);font-size:14px}
+.info a,.info b{font-size:clamp(19px,2vw,23px);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:6px;border:1.5px solid #ffffff55;background:#ffffff14;color:#fff;min-height:48px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--ac)}
+.note{font-size:15px;color:var(--pale);min-height:1.4em;margin:0}
+
+/* footer */
+footer{background:#1d0f20;color:#dccbd8}
+:root[data-theme=dark] footer{background:#0d070f}
+.ft{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){.ft{grid-template-columns:1fr}}
+.ft .logo{color:#fff;font-size:40px}
+.ft ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.ft a{text-decoration:none}.ft a:hover{color:#fff;text-decoration:underline}
+.ft h3{font:600 15px/1.4 "Inter Tight",sans-serif;color:#fff;margin-bottom:12px}
+.copy{border-top:1px solid #ffffff1f;margin-top:40px;padding-top:20px;font-size:14px}
+
+
+/* Thermora + Dokukod */
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.ghost2{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.dk{background:var(--tint)}
+.dk-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.dk-lead{font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.3}
+.dk .rows{margin:20px 0 8px}
+.dk-img img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+@media(max-width:820px){.dk-in{grid-template-columns:1fr}}
+.thermo{padding-bottom:clamp(36px,5vw,72px)}
+.thermo h3{font-size:clamp(40px,5vw,68px)}
+.th-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:820px){.th-head{grid-template-columns:1fr}}
+.badges{display:flex;flex-wrap:wrap;gap:8px}.badges .yr{margin:0}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:4px;margin:clamp(32px,4vw,56px) 0}
+.modes div{background:var(--co);color:#fff;padding:clamp(22px,3vw,40px)}
+.modes small{font-size:15px;color:var(--pale)}
+.modes b{display:block;font-size:clamp(64px,9vw,120px);line-height:1;letter-spacing:-.04em;font-weight:600;margin:6px 0 10px}
+.modes p{margin:0}
+.th-h{font-size:clamp(22px,2.4vw,30px);margin:clamp(28px,4vw,48px) 0 18px;line-height:1.15}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;counter-reset:s}
+.steps li{border-top:2px solid var(--ink);padding-top:14px;color:var(--soft);counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-size:34px;line-height:1;color:var(--ac);margin-bottom:10px}
+.steps b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.th-fam{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,56px);align-items:start}
+@media(max-width:820px){.th-fam{grid-template-columns:1fr}}
+.fine{font-size:14px;color:var(--soft);margin-top:20px}
+
+
+/* akademik */
+.ak{max-width:860px;margin:0 auto}
+.ak h2{font-size:clamp(30px,4vw,48px);margin-bottom:10px}
+.ak + .ak,.ak + .art,.art + .ak{margin-top:clamp(48px,6vw,88px);padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);padding:4px 12px;border-radius:999px;font-size:14px;color:var(--soft)}
+.ak .work{border-top:0;padding:0}
+#v-akademik .art{max-width:860px}
+#v-akademik .art h2,#v-akademik .work h3{font-size:clamp(28px,3.4vw,42px);margin-bottom:18px}
+
+/* lightbox */
+#lb{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92vh}
+#lb::backdrop{background:#000d}
+#lb img{max-height:86vh;width:auto;margin:0 auto;border-radius:4px}
+#lb button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;cursor:pointer}
+
+/* ===== siyah-beyaz galeri teması ===== */
+:root{--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#5c5c5c,#a6a6a6);--line:light-dark(#e4e4e4,#262626);--tint:light-dark(#f3f3f3,#151515);--co:#000;--ac:#d62a1e;--pale:#b8b8b8}
+h1,h2,h3{font-family:"Inter Tight",system-ui,sans-serif;font-weight:500;letter-spacing:-.035em;line-height:.98}
+h1 em{font-style:normal}
+.hero h2,.work h3,.pcard h3,.art h2{font-style:normal}
+.logo{font-family:"Inter Tight",sans-serif;font-style:normal;font-weight:600;font-size:24px;letter-spacing:-.03em}
+header{border-bottom:1px solid #ffffff2a}
+nav a{border-radius:0}
+.collage .a,.collage .b,.collage .c{transform:none;border-radius:0;box-shadow:none}
+.collage .b{border:0;outline:10px solid #000}
+.collage::before{display:none}
+.collage img{border-radius:0}
+.pcard .im,.about img,.tile,.gal button,.work .yr,.btn,input,textarea,#lb img{border-radius:0}
+.btn{background:#fff;color:#000}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #fff}
+.btn:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+.work .yr{background:transparent;color:var(--soft);border:1px solid var(--line);font-weight:500}
+.sh h2::after,.ph h1::after{content:"";display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--ac);margin-left:.12em;vertical-align:.08em}
+.hero h2::before{background:#fff;height:1px}
+.quote{font-family:"Instrument Serif",Georgia,serif}
+.quote::before{color:#fff}
+.tile span{font:500 22px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;background:linear-gradient(transparent,#000d)}
+.rows{border-top:1px solid var(--ink)}
+.rows b{font:500 24px/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.about .lead{font:500 clamp(24px,2.6vw,34px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.025em}
+.art + .art{border-top:1px solid var(--ink)}
+.kicker,.more{color:var(--soft)}
+.pcard .im{background:var(--tint)}
+input,textarea{border:1px solid #ffffff55;background:#ffffff0d}
+.dk-img img{border-radius:0}
+footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #ffffff1f}
+.ft .logo{font-size:32px}
+.portre{margin:0;justify-self:end;width:min(100%,500px)}
+.portre img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+@media(max-width:760px){.portre{justify-self:stretch}}
+.portre img{border-radius:0;box-shadow:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <a class="logo" href="#">feyzasentürk<small>Textile and Fashion Designer</small></a>
+    <nav id="nav" aria-label="Ana menü">
+      <a href="#" data-v="home">Ana Sayfa</a>
+      <a href="#projeler" data-v="projeler">Projeler</a>
+      <a href="#sanat" data-v="sanat">Sanat</a>
+      <a href="#akademik" data-v="akademik">Akademik</a>
+      <a href="#giyilebilir-teknolojiler" data-v="giyilebilir-teknolojiler">Giyilebilir Teknolojiler</a>
+      <a href="#kose-yazilari" data-v="kose-yazilari">Köşe Yazıları</a>
+      <a href="#hakkimizda" data-v="hakkimizda">Hakkımızda</a>
+      <a href="#iletisim" data-v="iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ ANA SAYFA ============ -->
+<section class="view" id="v-home">
+  <div class="band co">
+    <div class="wrap hero">
+      <div>
+        <h1>Feyza <em>Şentürk</em></h1>
+        <p class="who">Tekstil · Moda · Sanat · Teknoloji</p>
+        <h2>Bir Üretim Alanı Olarak Tasarım</h2>
+        <p>Tekstil, moda, sanat ve teknolojinin kesişiminde çalışıyor; üretim sürecini araştırma, deney ve keşif alanı olarak ele alıyorum. Malzemenin olanaklarını, bedenle kurduğu ilişkiyi ve farklı disiplinlerin bir araya geldiği noktaları araştırarak projeler geliştiriyorum. Her çalışmada tasarımın yalnızca ortaya çıkan sonuçla değil, düşünme ve üretme sürecinin kendisiyle de anlam kazandığına inanıyorum.</p>
+        <div class="btns">
+          <a class="btn" href="#projeler">Projeler</a>
+          <a class="btn ghost" href="#iletisim">Benimle İletişime Geçin</a>
+        </div>
+      </div>
+      <figure class="portre"><img src="img/portre.jpeg" alt="Feyza Şentürk atölyesinde, dokuma çalışmaları ve çizimlerinin önünde"></figure>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sh"><h2>Disiplinlerarası Projeler</h2><a class="more" href="#projeler">Tüm projeler →</a></div>
+      <div class="pgrid">
+        <a class="pcard" href="#projeler">
+          <div class="im"><img src="img/06.jpeg" alt="Reincarnation projesinden kolaj" loading="lazy"></div>
+          <h3>Reincarnation</h3>
+          <p class="sub">Sanat, moda ve görsel anlatı / 2025</p>
+          <p>"Reincarnation", dönüşüm, beden ve yeniden var oluş kavramları üzerinden şekillenen disiplinlerarası bir proje. Moda, görsel sanat ve malzeme araştırmalarını bir araya getirerek çok katmanlı bir anlatı oluşturuyor.</p>
+        </a>
+        <a class="pcard" href="#projeler">
+          <div class="im"><img src="img/38.jpeg" alt="Ham ve Yapay Arasında koleksiyonundan kırmızı tasarım ve teknik çizimler" loading="lazy"></div>
+          <h3>Ham ve Yapay Arasında</h3>
+          <p class="sub">Moda, dijital üretim ve malzeme araştırması / 2025</p>
+          <p>Hayvansal dokuların mikroskobik yüzeylerinden elde edilen organik biçimleri dijitalleştirerek yapay formlara dönüştüren bu proje, doğal ve teknolojik olan arasındaki ilişkiyi araştırıyor. Taratılan yüzeylerin dijital ortamda yeniden yorumlanmasıyla oluşan formlar, giyilebilir strüktürlere uyarlanarak beden üzerinde yeni bir estetik dil oluşturuyor.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band tint">
+    <div class="wrap two">
+      <div>
+        <div class="sh"><h2>Eğitim</h2></div>
+        <ul class="rows">
+          <li><b>Okan Üniversitesi</b><span>Tekstil ve Moda Tasarımı, Tezli Yüksek Lisans</span></li>
+          <li><b>Marmara Üniversitesi</b><span>Geleneksel Türk Sanatları, Tezli Yüksek Lisans</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sh"><h2>Kurslar</h2></div>
+        <ul class="rows">
+          <li><b>Sanat ve Teknoloji</b><span>Dijital üretim, yapay formlar ve disiplinlerarası tasarım araştırmaları.</span></li>
+          <li><b>Tekstil ve Moda Araştırmaları</b><span>Malzeme, yüzey, beden ve giyilebilir tasarım üzerine çalışmalar.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="band co">
+    <div class="wrap">
+      <p class="quote">Araştırma sürecinde ortaya çıkan kavramları çizim, dijital üretim, tekstil yüzeyleri ve giyilebilir formlar aracılığıyla somutlaştırıyorum.</p>
+    </div>
+  </div>
+
+  <div class="band dk">
+    <div class="wrap dk-in">
+      <div>
+        <p class="kicker">Girişimim</p>
+        <h2>Dokukod</h2>
+        <p class="sub">Dokukod Giyilebilir Teknolojiler A.Ş. · Kurucu</p>
+        <p class="dk-lead">Tekstil ile elektroniği tek üründe buluşturuyoruz.</p>
+        <p>Dokukod Giyilebilir Teknolojiler A.Ş., ısıtma, sensör ve batarya teknolojilerini tekstil ürünlerine yerleştirerek güvenli ve sertifikalı akıllı ürünler geliştirir. İlk ürünümüz Thermora: bebek mamasını ve yemeği, prize gerek kalmadan doğru sıcaklıkta ısıtan, şarj edilebilir bir taşıma çantası.</p>
+        <div class="btns">
+          <a class="btn dark" href="https://www.dokukod.com" target="_blank" rel="noopener">dokukod.com ↗</a>
+          <a class="btn ghost2" href="#giyilebilir-teknolojiler">Thermora'yı incele</a>
+        </div>
+      </div>
+      <a class="dk-img" href="#giyilebilir-teknolojiler"><img src="img/thermora-t1.jpeg" alt="Thermora akıllı ısıtma çantası, konsept görsel" loading="lazy"></a>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sh"><h2>Keşfedin</h2></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </div>
+
+  <div class="band co" id="home-contact"></div>
+</section>
+
+<!-- ============ PROJELER ============ -->
+<section class="view" id="v-projeler">
+  <div class="band co ph"><div class="wrap"><h1>Projeler</h1></div></div>
+  <div class="band"><div class="wrap">
+    <article class="work">
+      <div class="txt">
+        <span class="yr">2025</span>
+        <h3>Ham ve Yapay Arasında</h3>
+        <p class="sub">Moda, dijital üretim ve malzeme araştırması</p>
+        <p>Bu çalışma, doğal ve yapay arasındaki sınırların yeniden düşünülmesiyle şekillenen disiplinlerarası bir tasarım araştırmasıdır. Hayvansal dokulardan ve organik yüzeylerden yola çıkan görsel dil, dijital müdahaleler ve tekstil teknikleri aracılığıyla yeni biçimlere dönüşür.</p>
+        <p>Kumaş, renk, doku ve silüet arasındaki ilişki üzerinden gelişen tasarımlar; doğal olanın izlerini taşıyan ancak yapay bir estetik içinde yeniden var olan bedenler önerir. Her parça, malzemenin dönüşümünü ve doğadan teknolojiye uzanan bu sürekli değişim hâlini araştırır.</p>
+      </div>
+      <div class="gal" data-g="34,36,38,40,42,44" data-t="Ham ve Yapay Arasında"></div>
+    </article>
+    <article class="work flip">
+      <div class="txt">
+        <span class="yr">2025</span>
+        <h3>Reincarnation</h3>
+        <p class="sub">Sanat, moda ve görsel anlatı</p>
+        <p>Bu çalışma, zihnin görünmeyen katmanlarını beden, doğa ve dönüşüm kavramları üzerinden araştırır. Organik formlar, hayvansal imgeler ve insan silüeti; çizim, tekstil ve dijital manipülasyon aracılığıyla bir araya gelerek çok katmanlı bir görsel anlatı oluşturur.</p>
+        <p>Tasarım sürecinde her imge, yeniden doğuş ve dönüşüm fikrinin bir parçası olarak ele alınır. Farklı malzemeler, dokular ve renkler aracılığıyla şekillenen koleksiyon, zihinsel dünyayla fiziksel beden arasındaki sürekli değişen ilişkiyi görünür kılmayı amaçlar.</p>
+      </div>
+      <div class="gal" data-g="04,06,08,51,52,56" data-t="Reincarnation"></div>
+    </article>
+  </div></div>
+</section>
+
+<!-- ============ SANAT ============ -->
+<section class="view" id="v-sanat">
+  <div class="band co ph"><div class="wrap"><h1>Sanat</h1></div></div>
+  <div class="band"><div class="wrap">
+    <article class="work">
+      <div class="txt">
+        <h3>Woven Art in Horizona</h3>
+        <p class="sub">Sanatsal ve tekstil çalışması</p>
+        <p>Woven Art in Horizona, dokuma yüzeyini bir anlatı alanı olarak ele alan deneysel bir tekstil çalışmasıdır. Renk, doku ve ritmin bir araya gelmesiyle oluşan kompozisyon; geleneksel dokuma pratiğini çağdaş bir görsel dil içerisinde yeniden yorumlar. Çalışma, tekstilin yalnızca işlevsel bir malzeme değil, hafıza ve anlatı taşıyan bir yüzey olma potansiyelini araştırır.</p>
+        <h4>Tasarım ve koleksiyon süreci</h4>
+        <p>Proje, iki boyutlu tekstil yüzeyinin farklı tasarım alanlarına nasıl dönüşebileceğini araştıran bir üretim sürecini kapsar. Dokuma detayları, renk paleti ve yüzey kurgusu; giyilebilir tasarımlar, aksesuarlar ve farklı tekstil uygulamaları üzerinden yeniden ele alınmıştır. Böylece çalışma, sanat eseri ile tasarım ürünü arasındaki geçişleri araştıran bütüncül bir proje olarak şekillenmiştir.</p>
+      </div>
+      <div class="gal big" data-g="18,20,22,24" data-t="Woven Art in Horizona"></div>
+    </article>
+    <article class="work flip">
+      <div class="txt">
+        <span class="yr">2021</span>
+        <h3>Memory of the Soil</h3>
+        <p>Memory of the Soil, toprağın taşıdığı hafıza, zaman ve dönüşüm kavramlarından yola çıkan bir tekstil çalışmasıdır. Yüzeyde oluşan katmanlar, dokular ve izler; toprağın zaman içerisinde biriktirdiği doğal süreçleri dokuma diliyle yeniden yorumlar. Çalışmada malzeme, yalnızca biçim oluşturan bir unsur değil, geçmişe ve dönüşüme dair izler taşıyan bir anlatım aracı olarak ele alınır.</p>
+        <p>Dokuma yüzeyinde ortaya çıkan yoğun ve katmanlı yapı, doğanın sürekli değişen ve dönüşen karakterine gönderme yapar. Her iplik ve doku, toprağın görünmeyen hafızasının bir parçası gibi düşünülür; böylece çalışma, doğal malzeme, insan müdahalesi ve zaman arasındaki ilişkiyi görünür kılmayı amaçlar.</p>
+      </div>
+      <div class="gal one" data-g="12" data-t="Memory of the Soil"></div>
+    </article>
+    <article class="work">
+      <div class="txt">
+        <span class="yr">2021</span>
+        <h3>Weaving Roll</h3>
+        <p class="sub">Dokunun Dönüşen Formu</p>
+        <p>Weaving Roll, tekstil yüzeyinin iki boyutlu sınırlarını aşarak mekânsal ve heykelsi bir forma dönüşmesini araştıran bir çalışmadır. Katmanlı dokuma yapısı, farklı tonlar ve tekrar eden yüzey hareketleri aracılığıyla tekstilin hem görsel hem de fiziksel karakteri öne çıkarılır.</p>
+        <p>Eser, düz bir yüzeyden başlayarak hacimli ve dokunsal bir yapıya dönüşür. Sarma, katmanlama ve yoğunlaşma süreçleriyle şekillenen form, geleneksel tekstil üretim tekniklerini çağdaş bir yorumla bir araya getirerek malzeme, yüzey ve form arasındaki ilişkiyi araştırır.</p>
+      </div>
+      <div class="gal one" data-g="14" data-t="Weaving Roll"></div>
+    </article>
+  </div></div>
+</section>
+
+<!-- ============ AKADEMİK ============ -->
+<section class="view" id="v-akademik">
+  <div class="band co ph"><div class="wrap">
+    <h1>Akademik</h1>
+    <div class="toc">
+      <a href="#akademik" data-j="ak-tez">Yüksek Lisans Tezi</a>
+      <a href="#akademik" data-j="ak-makale">Makale</a>
+      <a href="#akademik" data-j="ak-sempozyum">Sempozyum</a>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <article class="ak" id="ak-tez">
+      <p class="kicker">Yüksek Lisans Tezi · 2026</p>
+      <h2>Kadınların Günlük Hayatta Giyilebilir Teknolojileri Tercih Etmelerinde Estetik Unsurların Rolü</h2>
+      <p class="sub">İstanbul Okan Üniversitesi · Lisansüstü Eğitim Enstitüsü · Moda Tasarımı Anasanat Dalı<br>Danışman: Dr. Öğr. Üyesi Sema Yalçın</p>
+      <p>Estetik değerler genellikle moda alanında ele alınmaktadır. Giyilebilir teknolojilerin estetik değerlerden uzakmış gibi değerlendirilmesi doğru bulunmadığından bu konuya yönelinmiştir. Bu çalışma, giyilebilir teknolojilere estetik açıdan bakış açısını ölçmek ve kişilerin verdikleri değerlere göre tasarımcıların nasıl ürünler tasarlaması gerektiğine karar vermelerine destek olmak amacıyla yapılmıştır. Ankete 50’si çalışan, 60’ı ev kadını olmak üzere 110 kadın katılmıştır. Karar verme sürecinde estetik tek başına belirleyici değildir: önce işlevselliğe bakılmakta, sonrasında ürünü alırken desenine, kumaşına ve benzeri özelliklerine bakılmaktadır. İşlevi iyi olmayan bir ürün, güzel bile olsa satın alınmak istenmemektedir.</p>
+      <p class="tags"><span>estetik algı</span><span>giyilebilir teknoloji</span><span>gündelik yaşam</span><span>işlevsellik</span><span>kadın kullanıcılar</span></p>
+    </article>
+    <article class="art" id="ak-makale">
+      <p class="kicker">Makale</p>
+      <h2>Kadınların Günlük Hayatta Giyilebilir Teknolojileri Tercih Etmelerinde Estetik Unsurların Rolü</h2>
+      <p>Dijitalleşme ile birlikte giyilebilir teknolojiler, gündelik yaşamın ayrılmaz bir parçası hâline gelmiştir. Akıllı saatler, bileklikler, kulaklıklar, akıllı çantalar ve akıllı tekstil ürünleri yalnızca işlevsel araçlar olarak değil, aynı zamanda estetik ve kişisel ifade unsurları olarak da değerlendirilmektedir. Bu çalışma, kadınların gündelik hayatta akıllı giyilebilir teknolojileri tercih etme süreçlerinde estetik ve kullanışlılık algılarının rolünü incelemeyi amaçlamaktadır.</p>
+      <figure class="gal one free" data-g="78" data-t="Giyilebilir Teknolojiler: Estetik, Kullanışlılık ve Gündelik Yaşam"></figure>
+      <p>Araştırma, nicel araştırma yöntemlerinden anket tekniğine dayanmaktadır. Çalışma grubu, 18–45 yaş aralığında bulunan 100 kadından oluşmaktadır. Katılımcıların 50'si çalışan, 50'si ev kadınıdır. Anket formu; demografik bilgiler, giyilebilir teknoloji kullanımı, estetik algılar, kullanışlılık algıları ve gündelik yaşamla ilişki olmak üzere dört ana bölümden oluşmaktadır. Sorular, akıllı saat, akıllı bileklik, akıllı kulaklık, akıllı çanta, termal çanta ve akıllı tekstil ürünleri gibi farklı giyilebilir teknolojileri kapsayacak şekilde hazırlanmıştır.</p>
+      <p>Elde edilen veriler istatistiksel analiz yöntemleriyle değerlendirilmiştir. Bulgular, kadınların giyilebilir teknolojileri tercih ederken yalnızca teknik özelliklere değil; renk, tasarım, malzeme ve kıyafetle uyum gibi estetik unsurlara da önem verdiğini göstermektedir. Özellikle gündelik kullanımda, estetik ve kullanışlılığın birlikte değerlendirildiği tespit edilmiştir. Sonuç olarak çalışma, giyilebilir teknolojilerin kadın kullanıcılar için hem işlevsel hem de estetik bir deneyim sunduğunu ortaya koymaktadır.</p>
+    </article>
+    <article class="ak" id="ak-sempozyum">
+      <p class="kicker">Sempozyum</p>
+      <div class="work">
+      <div class="txt">
+        <h3>3. Uluslararası Görsel-İşitsel Kültürde Kadın Sempozyumu</h3>
+        <p class="sub">Okan Üniversitesi temsilcisi olarak</p>
+        <p>3. Uluslararası Görsel-İşitsel Kültürde Kadın Sempozyumu'na, Okan Üniversitesi temsilcisi olarak katıldım. Sempozyum kapsamında görsel ve işitsel kültür, kadın, sanat ve toplumsal temsil konularının disiplinlerarası perspektiflerle ele alındığı akademik paylaşımlarda yer aldım.</p>
+        <p>Bu deneyim, farklı akademik ve yaratıcı yaklaşımlarla bir araya gelerek araştırma alanımı geliştirmeme ve sanat ile tasarım arasındaki ilişkiyi farklı perspektiflerden değerlendirmeme katkı sağladı.</p>
+      </div>
+      <div class="gal big" data-g="64,66" data-t="Sempozyum"></div>
+      </div>
+    </article>
+  </div></div>
+</section>
+
+<!-- ============ GİYİLEBİLİR TEKNOLOJİLER ============ -->
+<section class="view" id="v-giyilebilir-teknolojiler">
+  <div class="band co ph"><div class="wrap"><h1>Giyilebilir Teknolojiler</h1></div></div>
+  <div class="band"><div class="wrap">
+    <article class="thermo">
+      <div class="th-head">
+        <div class="txt">
+          <p class="kicker">Dokukod Giyilebilir Teknolojiler A.Ş. · ilk ürün</p>
+          <h3>Thermora <em>Smart Heat</em></h3>
+          <p class="sub">Akıllı ısı kontrollü taşıma ve ısıtma çantası</p>
+          <p class="badges"><span class="yr">Tübitak Bigg Sabancı Üniversitesi finalisti</span></p>
+          <p>Thermora, soğuk hava koşullarında çantamızdaki gıdaları ısıtmaya ve korumaya yönelik yenilikçi bir tekstil ve ürün tasarımı projesidir. Mevcut çözümlerde karşılaşılan ağır yapı, hareket kısıtlaması ve homojen ısı dağılımı gibi sorunlar; daha işlevsel ve kullanıcı odaklı bir sistem geliştirme amacıyla yeniden ele alınmıştır.</p>
+          <p>Proje kapsamında ısıyı dengeli biçimde dağıtan ve farklı vücut bölgelerinin ihtiyaçlarına uyum sağlayan bir yapı araştırılmıştır. Malzeme, teknoloji ve kullanıcı deneyimini bir araya getiren Thermora, işlevselliği estetik ve ergonomiyle buluşturan yenilikçi bir tasarım yaklaşımı sunar. Tübitak Bigg Sabancı Üniversitesi finalistidir.</p>
+          <div class="btns"><a class="btn dark" href="https://www.dokukod.com/thermora/" target="_blank" rel="noopener">Thermora'yı dokukod.com'da incele ↗</a></div>
+        </div>
+        <div class="gal one free" data-g="thermora-t1" data-t="Thermora akıllı ısıtma çantası, konsept görsel"></div>
+      </div>
+
+      <div class="modes">
+        <div><small>Bebek modu</small><b>40°C</b><p>Biberon ve mama için hedef besleme sıcaklığı.</p></div>
+        <div><small>Yemek modu</small><b>70°C</b><p>Yemeği 63°C'lik sıcak tutma eşiğinin üzerinde ısıtır ve korur.</p></div>
+      </div>
+
+      <p class="fine">Konsept görseller · ürün prototip aşamasında</p>
+    </article>
+    <article class="work flip">
+      <div class="txt">
+        <h3>WARM Teknoloji</h3>
+        <p>WARM Teknoloji'de görev aldığım süreçte, ürün tasarım ve geliştirme aşamalarında aktif rol aldım. Bu çalışma kapsamında kullanıcı ihtiyaçları doğrultusunda ürünün formu, cep detayları, malzeme seçimleri ve teknik özellikleri üzerine araştırmalar ve tasarım geliştirmeleri gerçekleştirdim.</p>
+        <p>Tasarım süreci; fikir geliştirme, teknik çizim, malzeme ve renk alternatiflerinin belirlenmesi ile üretime yönelik detayların oluşturulmasını kapsadı. İşlevsellik ve kullanıcı deneyimini merkeze alan bu çalışma, tasarımın fikir aşamasından ürün geliştirme sürecine kadar aktif olarak yer aldığım projelerden biridir.</p>
+      </div>
+      <div class="gal one" data-g="60" data-t="WARM Teknoloji"></div>
+    </article>
+    <article class="work">
+      <div class="txt">
+        <h3>KETENSENCE</h3>
+        <p>KETENSENCE, masa başında uzun süre çalışan kullanıcıların oturma alışkanlıklarını desteklemeyi amaçlayan sürdürülebilir bir akıllı tekstil projesidir. Doğal ve nefes alabilen keten kumaş, esnek biyosensörler ve mikrodenetleyici tabanlı bir sistemle bir araya getirilerek kullanıcının oturma süresini ve hareket alışkanlıklarını takip eden bir deneyim tasarlanmıştır.</p>
+        <p>Proje sürecinde sürdürülebilir malzeme seçimi, sensörlerin tekstil yüzeyine entegrasyonu ve kullanıcıya geri bildirim sağlayan mobil uygulama deneyimi birlikte ele alınmıştır. KETENSENCE, geleneksel tekstil malzemelerini güncel teknolojiyle buluşturarak konfor, farkındalık ve sürdürülebilirliği bir araya getiren disiplinlerarası bir tasarım yaklaşımı sunar.</p>
+      </div>
+      <div class="gal one" data-g="62" data-t="KETENSENCE"></div>
+    </article>
+  </div></div>
+</section>
+
+<!-- ============ KÖŞE YAZILARI ============ -->
+<section class="view" id="v-kose-yazilari">
+  <div class="band co ph"><div class="wrap">
+    <h1>Köşe Yazıları</h1>
+    <div class="toc">
+      <a href="#kose-yazilari" data-j="y-keten">Keten Lifinin Teknolojik Yolculuğu</a>
+      <a href="#kose-yazilari" data-j="y-kamp">Doğaya Dönmek</a>
+      <a href="#kose-yazilari" data-j="y-mostar">Mostar</a>
+      <a href="#kose-yazilari" data-j="y-kurabiye">Bir Kurabiye Rotası</a>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+
+    <article class="art" id="y-keten">
+      <figure class="gal one free" data-g="68" data-t="Sinop Keten Müzesi'nden Akıllı Tekstillere"></figure>
+      <p class="kicker">Sinop Keten Müzesi'nden Akıllı Tekstillere:</p>
+      <h2>Keten Lifinin Teknolojik Yolculuğu</h2>
+      <p>Mayıs ayında uzun süredir kapalı olan ve yeniden ziyaretçilere açılan Sinop Keten Müzesi'ni ziyaret etme fırsatım oldu. Müzeyi gezerken aklıma ilginç bir soru takıldı: Yüzyıllardır hayatımızda olan bir lif, çoğumuzun gömlek, örtü, bez gözüyle baktığı o kıymetli kumaş geleceğin teknolojilerinde de yer alabilir mi?</p>
+      <p>Keten denildiğinde çoğumuzun aklına yazın serin tutan kıyafetler geliyor. Ben de uzun yıllar boyunca keteni daha çok geleneksel tekstil ürünleriyle ilişkilendirdim. Ancak son dönemde giyilebilir teknolojiler üzerine yapılan çalışmaları inceledikçe, ketenin aslında düşündüğümüzden çok daha büyük bir potansiyele sahip olduğunu fark ettim.</p>
+      <p>Müzede sergilenen eski üretim araçlarına ve dokuma örneklerine bakarken, bir zamanlar günlük yaşamın önemli bir parçası olan bu lifin bugün hâlâ eski tip alanlarda kullanılması gereken bir ürün gibi göründüğünü düşündüm. Oysa dünya artık yeniden doğal ve sürdürülebilir malzemelere yöneliyor. Sentetik liflerin çevresel etkileri daha fazla konuşulurken, keten gibi doğal kaynaklar yeniden değer kazanmaya başlıyor.</p>
+      <p>Tam da bu noktada giyilebilir teknolojiler devreye giriyor. Akıllı saatlerin kordonları, sağlık takibi yapan kıyafetler, sensör içeren spor tekstilleri artık hayatımızın bir parçası hâline geldi. Bu ürünlerde kullanılan kumaşların sadece dayanıklı olması yetmiyor; aynı zamanda rahat, nefes alabilen ve cilt dostu olması gerekiyor. Bana göre ketenin en güçlü yanı da burada ortaya çıkıyor.</p>
+      <p>Keten, nemi uzaklaştırma konusunda en çok tercih edilen tekstiller arasında ve uzun süre kullanımda konfor sağlıyor. Doğal yapısı sayesinde cildin nefes almasına yardımcı oluyor. Ayrıca antibakteriyel özelliği taşıyor. Özellikle sağlık alanında kullanılan giyilebilir teknolojiler düşünüldüğünde, bu özelliklerin ne kadar önemli olduğu daha iyi anlaşılıyor.</p>
+      <p>Daha da ilginç olanı, günümüzde keten liflerinin çeşitli iletken malzemelerle birleştirilerek akıllı tekstillerde kullanılabilmesi. Yani geçmişte el tezgâhlarında dokunan bir lif, bugün veri toplayabilen ya da sensör taşıyabilen teknolojik ürünlerin parçası olabiliyor. Açıkçası beni en çok etkileyen nokta da bu oldu. Çünkü burada yalnızca bir teknolojik gelişmeden değil, aynı zamanda kültürel bir mirasın yeniden değer kazanmasından söz ediyoruz.</p>
+      <p>Sinop Keten Müzesi bana yalnızca geçmişi anlatan bir yer gibi gelmedi, aksine geleceğe dair önemli ipuçları veren bir mekân izlenimi bıraktı. Eğer yolunuz düşerse müzenin tam karşısında keten el emeği ürünler satan dükkâna girip coğrafi işaretli Ayancık Keteni ürünlerini yakından inceleyebilirsiniz. Bu ürünlere bakarken teknolojiyle birleştirilmesi için yeni bir bakış açısı kazandırılması gerektiğini her fırsatta dile getiriyorum. Bazen sahip olduğumuz değerlerin kıymetini, dünya onları yeniden keşfetmeye başladığında anlıyoruz. Keten de bunlardan biri olabilir.</p>
+      <p>Bana göre Türkiye'nin sahip olduğu bu önemli doğal lif, sadece müzelerde anlatılan bir geçmiş olarak kalmamalı. Üniversitelerde, araştırma merkezlerinde ve teknoloji geliştirme projelerinde daha fazla yer bulmalı. Çünkü keten, hem kültürel mirasımızın bir parçası hem de geleceğin sürdürülebilir teknolojileri için önemli bir fırsat.</p>
+      <p>Belki de yakın gelecekte kullandığımız akıllı tekstillerin içinde, Sinop'ta hikâyesi anlatılan keten lifleri yer alacak. İşte o zaman geçmiş ile geleceğin gerçekten aynı dokuda buluştuğunu göreceğiz.</p>
+    </article>
+
+    <article class="art" id="y-kamp">
+      <figure class="gal one free" data-g="70" data-t="Doğaya Dönmek: Kamp Kültürünü Yeniden Keşfetmek"></figure>
+      <h2>Doğaya Dönmek: Kamp Kültürünü Yeniden Keşfetmek</h2>
+      <p>Yoğun iş temposu, telefonlar, bilgisayarlar ve bitmek bilmeyen bir koşturmacanın arasında günün sonunda çoğumuz farkında olmadan aynı rutinin içine sıkışıp kalıyoruz. Belki de bu yüzden son yıllarda kamp yapmak ve doğada vakit geçirmek, her geçen gün daha çok ilgi görüyor. Bence kamp yapmak sadece çadır kurup bir geceyi doğada geçirmek değil. Biraz yavaşlamak, biraz nefes almak ve günlük hayatın gürültüsünden uzaklaşabilmek demek. Sabah kuş sesleriyle uyanmak, yıldızları uzun uzun izlemek ya da sadece sessizce yürümek bile insana iyi geliyor.</p>
+      <p>Bilim insanları da doğada vakit geçirmenin hem bedensel hem de zihinsel açıdan birçok olumlu etkisinden bahsediyor. Yeşil alanlarda bulunmanın stres düzeyini azaltabildiği, açık havada yapılan yürüyüşlerin fiziksel aktiviteyi desteklediği ve gün ışığının biyolojik ritmin korunmasına katkı sağlayabildiği biliniyor. Elbette iki günlük bir kamp bütün yorgunluğumuzu almaz ama günlük hayatın temposuna kısa da olsa ara vermek için güzel bir fırsat sunar.</p>
+      <p>Kampın bana göre en güzel taraflarından biri de doğaya karşı bakış açımızı değiştirmesi. Bir süre sonra doğanın sadece gezilecek bir yer olmadığını, korunması gereken ortak yaşam alanımız olduğunu daha iyi anlıyoruz. Arkamızda çöp bırakmamak, ateşi yakmak ve bulunduğumuz alanı temiz bırakmak aslında iyi bir kampçının en temel sorumluluğu.</p>
+      <p>Türkiye, kamp yapmak isteyenler için birbirinden güzel rotalara sahip. Kaz Dağları'nın serin ormanları, Kaçkarlar'ın yemyeşil yaylaları, Fethiye'deki Kabak Koyu'nun denizle iç içe atmosferi ya da Yedigöller'in büyüleyici manzarası... Her biri doğayla farklı bir bağ kurmamıza imkân tanıyor. İster deniz kenarında ister orman içinde olun, önemli olan doğayla uyum içinde vakit geçirmek.</p>
+      <h3>Tekstilin İzinde: Doğaya Uyumlu Seçimler</h3>
+      <p>Tekstil alanında çalışan biri olarak kıyafet seçerken sadece modeline değil, kumaşına da dikkat edilmesi gerektiğini düşünüyorum. Pamuk, keten ve yün gibi doğal lifler hava geçirgenlikleri sayesinde rahat bir kullanım sunuyor. Uzun yürüyüşlerde ise teri vücuttan uzaklaştırmaya yardımcı olan teknik kumaşlar daha konforlu olabiliyor. Benim en çok önem verdiğim konu ise katmanlı giyinmek. Tek kalın bir mont yerine ince katmanlardan oluşan bir kombin yapmak hem hareket etmeyi kolaylaştırıyor hem de günün içinde değişen hava koşullarına uyum sağlamayı kolaylaştırıyor.</p>
+      <h3>Çevre Dostu Kamp Kültürü</h3>
+      <p>Son yıllarda geliştirilen akıllı tekstiller de kampçılıkta kendine yer bulmaya başladı. Nem yönetimi, UV koruması ve ısı dengesini sağlayan kumaşlar sayesinde doğada geçirilen zaman daha konforlu hale geliyor. Üstelik sürdürülebilir tekstil teknolojilerinin gelişmesiyle birlikte çevreye daha duyarlı ürünler de yaygınlaşıyor. Doğayla uyumlu bir yaşam sürdürmek ancak günlük küçük seçimlerimizle mümkün.</p>
+      <h3>Sorumlu Kampçılık: Doğaya Saygı</h3>
+      <p>Doğada geçirdiğimiz zamanın keyfini çıkarırken onun dengesini korumak da bizim elimizde. "İz bırakma" ( İz bırakma ) prensipleri, her kampçının aklında olması gereken basit ama etkili kurallardır. Çöplerimizi toplamak, doğadaki bitkilere zarar vermemek, ateş yakarken dikkatli olmak ve su kaynaklarını kirletmemek temel adımlardan sadece birkaçı. Unutmayalım, bugün keyfini çıkardığımız doğa, yarın başka insanların da nefes alacağı bir yaşam alanı.</p>
+    </article>
+
+    <article class="art" id="y-mostar">
+      <figure class="gal one free" data-g="72" data-t="Bir Balkan Şehri: Mostar"></figure>
+      <h2>Mostar</h2>
+      <p>Bosna Hersek'in en güzel şehirlerinden biri olan Mostar, kısa sürede çok şey görebileceğiniz, yürüyerek keşfetmesi oldukça keyifli bir şehir. Tarihi taş sokakları, Mostar Köprüsü, Neretva Nehri, geleneksel Boşnak mutfağı ve şehir çevresindeki güzel duraklarıyla dolu dolu bir gezi için ideal.</p>
+      <p>Sokaklarda dolaşırken şehrin tarihi dokusu hemen kendini belli ediyor. Geleneksel evler, küçük dükkânlar, camiler ve taş yapılar Mostar'ın karakterini oluşturuyor.</p>
+      <p>Burada en güzeli biraz plansız yürümek. Bir sokağa girip diğerinden çıkarken sürekli yeni bir detay keşfediyorsunuz.</p>
+      <h3>1. Başçarşı (Baščaršija)</h3>
+      <p>Mostar'ı keşfetmeye Başçarşı'nın (Baščaršija) taş sokaklarından başlamak en güzeli.</p>
+      <p>Arnavut kaldırımlı dar sokaklarda yürürken taş evler, renkli dükkânlar, bakır işlemeleri ve geleneksel hediyelikler karşınıza çıkıyor. Özellikle bakırcıların bulunduğu dükkânlarda birbirinden güzel kahve takımları ve el yapımı ürünler görmek mümkün.</p>
+      <h3>2. Mostar Köprüsü</h3>
+      <p>Mostar'a gelip Mostar Köprüsü'nü görmeden dönmek olmaz.</p>
+      <p>Neretva Nehri'nin iki yakasını birbirine bağlayan köprü, şehrin en önemli simgesi. Köprünün üzerine çıktığınızda aşağıdaki turkuaz renkli nehri ve çevredeki taş yapıları izlemek oldukça keyifli.</p>
+      <p>Köprü çevresi gün boyunca hareketli. Fotoğraf çekenler, manzarayı izleyenler, çevredeki kafelerde oturanlar ve geleneksel köprü dalışlarını bekleyenler... Mostar Köprüsü'nü sadece üzerinden geçmekle kalmayın; karşıdan ve çevredeki farklı noktalardan da izleyin. Özellikle gün batımına doğru taş yapıların aldığı ışık çok güzel bir görüntü oluşturuyor.</p>
+      <h3>3. Ćevapi Molası</h3>
+      <p>Mostar'da geleneksel Boşnak mutfağını denemeden dönmek olmaz.</p>
+      <p>Biz yemek için Ćevabdžinica Köščela'yı tercih ettik. Mostar Köprüsü manzarasına karşı oturup ćevapi (ćevapčići) denedik. (Helal Restoran)</p>
+      <p>Izgara köfteden oluşan ćevapi, Bosna-Hersek'in en bilinen lezzetlerinden. Lavaş ekmeği ve soğan eşliğinde servis ediliyor. Uzun bir yürüyüşün ardından köprü manzarasına karşı ćevapi yemek gerçekten güzel bir mola oluyor.</p>
+      <p>Beni en çok şaşırtan bu olmuştu. Türkiye'de olan ikram ve et kültürünün çok dışında bir sunumu vardı.</p>
+      <h3>4. Boşnak Böreği</h3>
+      <p>Mostar'da en çok şaşırdığım şeylerden birisi de şu oldu; Türkiye'de alıştığımız Boşnak böreği damak tadıma o kadar yer etmiş ki Mostar'da yediklerim çok yağlı ve iç malzemesi ise çok kuru geldi. Üzerine döktükleri yoğurtları ise Türkiye'de olanlara nazaran daha kuru şekilde sunuluyor.</p>
+      <p>Açıkçası böreğini beğendim diyemiyorum. Ama mutlaka denemenizi tavsiye ederim çünkü herkesin damak zevki farklıdır.</p>
+      <p>Devamı için fotoğrafa tıklayın.</p>
+    </article>
+
+    <article class="art" id="y-kurabiye">
+      <figure class="gal one free" data-g="88" data-t="Bir Kurabiye Rotası: Fırından Çıkan Kokunun Peşinde"></figure>
+      <p class="kicker">Bir Kurabiye Rotası:</p>
+      <h2>Fırından Çıkan Kokunun Peşinde</h2>
+      <p>Fırından yeni çıkmış bir kurabiyenin kokusu bence insanı en hızlı mutfağa götüren kokulardan biri. Tereyağı, şeker ve çikolata birleştiğinde mutfakta oluşan o sıcak koku, çayın demlenmesini bile bekletmiyor. İnsan önce "bir tane" diye başlıyor, sonra tabakta kaç tane kaldığını sayıyor. Kurabiye bugün hepimizin çok iyi bildiği bir lezzet. Evde yapılan kurabiyeler, misafir için hazırlanan tabaklar, pastaneden alınan bademliler ve son yıllarda her yerde karşımıza çıkan kalın cookie'ler… Aslında hepsinin arkasında oldukça uzun bir hikâye var.</p>
+      <h3>Kurabiye Nasıl Bu Kadar Yayıldı?</h3>
+      <p>Kurabiyenin tarihini tek bir ülkeye bağlamak zor. Farklı coğrafyalarda yapılan küçük ve dayanıklı hamur işleri zaman içinde şeker, tereyağı, baharat ve kuruyemişlerle değişerek bugünkü tatlı kurabiyelere yaklaştı. Bugün sıkça duyduğumuz cookie kelimesi ise Hollandacada "küçük kek" anlamına gelen koekje sözcüğünden geliyor. Zaman içinde özellikle Amerika'da yaygınlaşarak bugünkü modern cookie kültürünün adı hâline geldi. Bugün cookie denildiğinde akla çoğunlukla çikolatalı, kalın ve yumuşak kurabiyeler geliyor. Ancak kurabiyenin güzelliği bence tam olarak burada: Aynı temel tarif, her yerde farklılaşıyor. Bir şehir bademi öne çıkarıyor, başka bir şehir tereyağını. Bir yerde kurabiye ince ve kıtır, başka bir yerde kalın ve yumuşak hazırlanıyor.</p>
+      <h3>Edirne'de Kavala Kurabiyesi</h3>
+      <p>Türkiye'deki kurabiye rotasının benim için en güzel duraklarından biri Edirne. Kavala kurabiyesi, bol bademli ve ağızda dağılan yapısıyla şehrin en sevilen lezzetlerinden biri. İlk bakışta oldukça sade görünüyor ancak bademin aroması ve kıyır kıyır yapısıyla bir tane yedikten sonra neden bu kadar sevildiğini anlamak zor değil. Ben gezerken böyle lezzetleri özellikle seviyorum. Bir şehri dolaşıp dönerken yanınıza küçük bir kutu alabiliyorsunuz. Eve geldiğinizde ise o şehirden küçük bir tat daha sizinle birlikte dönmüş oluyor. Kavala kurabiyesi benim için tam olarak böyle bir lezzet. Sade, tanıdık ve yıllardır değişmeden sevilen bir kurabiye.</p>
+      <h3>İstanbul'da Yeni Nesil Cookie Kültürü</h3>
+      <p>İstanbul'da ise kurabiye rotası biraz daha farklı bir yere gidiyor. Son yıllarda klasik pastane kurabiyelerinin yanında cookie odaklı yeni bir kültür de oluşmaya başladı. Büyük, kalın, bol çikolatalı ve farklı malzemelerle hazırlanan cookie'ler artık kendi başına bir durak hâline geliyor. Benim İstanbul'daki durağım Teşvikiye'deki Cookie Mookie. Burada klasik cookie anlayışının farklı tatlarla yorumlanması dikkatimi çekti. Benim özellikle favorim ise güllü ve bademli cookie oldu. İlk duyduğunuzda gül ve cookie'nin nasıl bir araya geldiğini merak ediyorsunuz. Ancak tattığınızda gül aromasının hafifçe kendini gösterdiğini, bademin ise hem lezzet hem de kıtırlık kattığını fark ediyorsunuz. Bence İstanbul'daki yeni nesil cookie kültürünün en güzel tarafı da bu. Dünyada yaygınlaşan bir lezzet, farklı malzemelerle bize daha yakın bir yorum kazanıyor.</p>
+      <h3>New York'tan Londra'ya</h3>
+      <p>Kurabiye rotasının yurt dışındaki iki güçlü durağını seçmek gerekirse, benim listemde New York ve Londra var. New York'taki Levain Bakery, büyük ve kalın cookie'leriyle modern cookie kültürünün en bilinen adreslerinden biri. Buradaki cookie anlayışı, çayın yanında yenilen küçük bir kurabiyeden oldukça farklı. Tek başına bir tatlı gibi büyük ve doyurucu. Londra'daki Ben's Cookies ise sıcak ve taze cookie anlayışıyla öne çıkıyor. Şehirde yürürken küçük bir mola verip vitrinden cookie seçmek, Londra'nın tatlı duraklarından biri hâline gelmiş durumda. New York'ta büyük ve yoğun cookie'ler, Londra'da sıcak servis edilenler, İstanbul'da ise gül ve bademle hazırlanan farklı yorumlar… Tarifler değişiyor ama fırından çıkan kurabiyenin kokusu her yerde aynı etkiyi bırakıyor.</p>
+      <h3>Ve Şimdi Sıra Benim Mutfağımda: Yıldızlı Gece</h3>
+      <p>Bu kadar kurabiyeden bahsettikten sonra insanın canı ister istemez mutfağa girip kendi tarifini yapmak istiyor. Aşağıdaki tarif, benim bu yazı için hazırladığım özel kurabiye: Yıldızlı Gece. İçinde kavrulmuş tereyağı, espresso, deniz tuzu ve yoğun kakaolu bitter çikolata var. Üzerindeki badem, kakao nibs ve karamel kıtırları ise kurabiyeye güzel bir kıtırlık katıyor. Adını da buradan alıyor. Çünkü bazen iyi bir kurabiye yedikten sonra insanın canı hemen uyumak istemiyor. Bir fincan kahve alıp geceyi biraz daha uzatmak, mümkünse gökyüzünü izlemek istiyor.</p>
+      <h3>Malzemeler</h3>
+      <ul>
+        <li>180 g tereyağı</li>
+        <li>160 g esmer şeker</li>
+        <li>80 g toz şeker</li>
+        <li>1 büyük yumurta</li>
+        <li>1 yumurta sarısı</li>
+        <li>2 tatlı kaşığı espresso</li>
+        <li>1 tatlı kaşığı vanilya özütü</li>
+        <li>260 g un</li>
+        <li>1 yemek kaşığı mısır nişastası</li>
+        <li>¾ çay kaşığı ince deniz tuzu</li>
+        <li>180–200 g kaliteli bitter çikolata (Gana ve Fildişi Sahili kakao çekirdeklerinden üretilmiş bir çikolata tercih edilebilir.)</li>
+      </ul>
+    </article>
+
+  </div></div>
+</section>
+
+<!-- ============ HAKKIMIZDA ============ -->
+<section class="view" id="v-hakkimizda">
+  <div class="band co ph"><div class="wrap"><h1>Hakkımızda</h1></div></div>
+  <div class="band"><div class="wrap about">
+    <img src="img/portre.jpeg" alt="Feyza Şentürk portresi" loading="lazy">
+    <div>
+      <p class="lead">Tekstil, moda, sanat ve teknolojinin kesişiminde çalışan; malzeme, beden ve üretim üzerine araştırmalar geliştiren disiplinlerarası bir tasarımcıyım.</p>
+      <p>Üretim pratiğim, yalnızca bir giysi ya da nesne ortaya koymaya değil; malzemenin taşıdığı anlamı, bedenle kurduğu ilişkiyi ve farklı üretim biçimlerinin bir araya gelme ihtimallerini araştırmaya odaklanıyor. Tekstil ve moda tasarımını görsel sanatlar, geleneksel üretim teknikleri ve dijital teknolojilerle birlikte düşünerek deneysel projeler geliştiriyorum.</p>
+      <p>Çalışmalarımda bazen bir malzemenin yüzeyini, bazen bedenin dönüşümünü, bazen de doğal ve yapay arasındaki ilişkiyi merkezime alıyorum. Araştırma sürecini üretimin ayrılmaz bir parçası olarak görüyor; fikirlerin yazı, görsel anlatı, sanat eseri, tekstil yüzeyi veya giyilebilir bir forma dönüşebileceği farklı yolları keşfediyorum.</p>
+      <p>Bu nedenle pratiğim tek bir alana ait değil. Dikilmiş ürünlerden deneysel tekstil çalışmalarına, disiplinlerarası sanat projelerinden makale ve köşe yazılarına kadar uzanan üretimlerimde ortak olan şey; araştırmak, sorgulamak ve yeni ifade biçimleri geliştirmek.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ İLETİŞİM ============ -->
+<section class="view" id="v-iletisim">
+  <div class="band co ph" style="padding-bottom:0"><div class="wrap"><h1>İletişim Bilgilerim</h1></div></div>
+  <div class="band co">
+    <div class="wrap contact">
+      <div>
+        <p>Bize dilediğiniz zaman telefon, e-posta ya da aşağıdaki form üzerinden ulaşabilirsiniz. Sorularınızı yanıtlamaktan ve size en kısa sürede geri dönüş yapmaktan memnuniyet duyarız.</p>
+        <ul class="info">
+          <li><small>Telefon</small><a href="tel:+905516313863">+90 (551) 631 38 63</a></li>
+          <li><small>E-posta</small><a href="mailto:feyzasenturkofficial@gmail.com">feyzasenturkofficial@gmail.com</a></li>
+        </ul>
+        <p>Lütfen iletişim formunu doldururken adınızı, e-posta adresinizi ve mesajınızı eksiksiz yazın. Ek bilgi veya teklif talebiniz varsa, ayrıntıları da mesaj alanına ekleyebilirsiniz.</p>
+      </div>
+      <form id="f2" novalidate>
+        <label>Ad Soyad<input id="f2-ad" name="ad" autocomplete="name" required></label>
+        <label>E-posta Adresi<input id="f2-mail" name="mail" type="email" autocomplete="email" required></label>
+        <label>Konu<input id="f2-konu" name="konu"></label>
+        <label>Mesajınız<textarea id="f2-msg" name="msg" required></textarea></label>
+        <label class="chk"><input id="f2-kvkk" name="kvkk" type="checkbox" required> KVKK ve gizlilik politikasını okudum, kabul ediyorum.</label>
+        <div><button class="btn" type="submit">Gönder</button></div>
+        <p class="note" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a class="logo" href="#">feyzasentürk<small>Textile and Fashion Designer</small></a>
+        <p style="margin-top:16px">Tekstil, moda, sanat ve teknolojinin kesişiminde çalışan disiplinlerarası bir tasarımcıyım.</p>
+      </div>
+      <div>
+        <h3>Sayfalar</h3>
+        <ul id="fnav"></ul>
+      </div>
+      <div>
+        <h3>İletişim</h3>
+        <ul>
+          <li><a href="tel:+905516313863">+90 (551) 631 38 63</a></li>
+          <li><a href="mailto:feyzasenturkofficial@gmail.com">feyzasenturkofficial@gmail.com</a></li>
+          <li><a href="https://www.dokukod.com" target="_blank" rel="noopener">dokukod.com ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 All rights reserved</div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Görsel"><button type="button" aria-label="Kapat">×</button><img alt=""></dialog>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// galleries
+for(const g of $$('[data-g]')){
+  const t=g.dataset.t||'';
+  g.innerHTML=g.dataset.g.split(',').map((n,i)=>`<button type="button" aria-label="${t} — görseli büyüt"><img src="img/${n}.jpeg" alt="${t} ${i+1}" loading="lazy"></button>`).join('');
+}
+
+// explore tiles
+const tiles=[['sanat','Sanat','20'],['giyilebilir-teknolojiler','Giyilebilir Teknolojiler','62'],['akademik','Akademik','78'],['kose-yazilari','Köşe Yazıları','72'],['hakkimizda','Hakkımızda','portre']];
+$('#tiles').innerHTML=tiles.map(([h,l,n])=>`<a class="tile" href="#${h}"><img src="img/${n}.jpeg" alt="" loading="lazy"><span>${l}</span></a>`).join('');
+
+// footer nav
+$('#fnav').innerHTML=$$('#nav a').map(a=>`<li><a href="${a.getAttribute('href')}">${a.textContent}</a></li>`).join('');
+
+// home contact (short form, same as original home page)
+$('#home-contact').innerHTML=`<div class="wrap contact">
+  <div><h2>Benimle İletişime Geçin.</h2>
+  <ul class="info"><li><small>Telefon</small><a href="tel:+905516313863">+90 (551) 631 38 63</a></li>
+  <li><small>E-posta</small><a href="mailto:feyzasenturkofficial@gmail.com">feyzasenturkofficial@gmail.com</a></li></ul></div>
+  <form id="f1" novalidate>
+    <label>İsim Soyisim<input id="f1-ad" name="ad" autocomplete="name" required></label>
+    <label>Mail Adresiniz<input id="f1-mail" name="mail" type="email" autocomplete="email" required></label>
+    <label>Mesaj<textarea id="f1-msg" name="msg" required></textarea></label>
+    <div><button class="btn" type="submit">Gönder</button></div>
+    <p class="note" aria-live="polite"></p>
+  </form></div>`;
+
+// forms → open e-mail app with prefilled message
+for(const f of $$('form')){
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const note=$('.note',f), v=n=>(f.elements[n]?.value||'').trim();
+    const bad=$$('[required]',f).find(i=>i.type==='checkbox'?!i.checked:!i.value.trim());
+    if(bad){note.textContent='Lütfen tüm zorunlu alanları doldurun.';bad.focus();return}
+    const subj=v('konu')||('Web sitesinden mesaj: '+v('ad'));
+    const body=`${v('msg')}\n\n${v('ad')}\n${v('mail')}`;
+    note.textContent='E-posta uygulamanız açılıyor. Açılmazsa mesajınızı feyzasenturkofficial@gmail.com adresine gönderebilirsiniz.';
+    location.href=`mailto:feyzasenturkofficial@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  });
+}
+
+// lightbox
+const lb=$('#lb'), lbi=$('img',lb);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.gal button'); if(!b) return;
+  const im=$('img',b); lbi.src=im.src; lbi.alt=im.alt;
+  if(lb.showModal) lb.showModal();
+});
+$('button',lb).addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+// in-page jumps on Köşe Yazıları
+for(const a of $$('[data-j]')) a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.j)?.scrollIntoView({behavior:'smooth'})});
+
+// routing on plain #name
+const views=$$('.view').map(v=>v.id.slice(2));
+function show(){
+  let h=location.hash.slice(1); if(h==='sempozyum'||h==='makaleler') h='akademik'; if(!views.includes(h)) h='home';
+  for(const v of $$('.view')) v.classList.toggle('on',v.id==='v-'+h);
+  for(const a of $$('#nav a')) a.toggleAttribute('aria-current',a.dataset.v===h), a.dataset.v===h&&a.setAttribute('aria-current','page');
+  const cur=$('#nav a[aria-current]'); cur?.scrollIntoView({block:'nearest',inline:'nearest'});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
