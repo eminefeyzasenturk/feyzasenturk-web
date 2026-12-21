@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Kurs">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Kurs takibi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--mut:light-dark(#666,#a3a3a3);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f3f3f3,#171717);--ac:#d6281e;--ok:light-dark(#0b0b0b,#f4f4f4);--top:#000;--topink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header.top{background:var(--top);color:var(--topink);padding:calc(20px + env(safe-area-inset-top)) 0 32px}
+.tl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+.tl h1{font-size:clamp(32px,5vw,52px)}
+.tl p{margin:6px 0 0;color:#bbb}
+.months{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.months button{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:0;padding:10px 16px;min-height:44px}
+.months button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:#ffffff33;border:1px solid #ffffff33;margin-top:22px}
+.figs div{background:#000;padding:16px 18px}
+.figs small{display:block;color:#bbb;font-size:14px}
+.figs b{font:700 clamp(26px,3.4vw,38px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.figs .red b{color:#ff5a4f}
+.bar{height:8px;background:#ffffff26;margin-top:14px}.bar i{display:block;height:100%;background:#fff}
+main{padding:28px 0 calc(60px + env(safe-area-inset-bottom))}
+#login{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:grid;place-items:center;padding:24px}
+#login[hidden]{display:none}
+#login form{width:min(380px,100%);display:grid;gap:14px}
+#login h1{font-size:44px}
+#login p{color:#bbb;margin:0}
+#login input{min-height:48px;border:1px solid #ffffff55;background:#ffffff12;color:#fff;padding:0 12px;font-size:16px;border-radius:0}
+#login .btn{background:#fff;color:#000;border-color:#fff;min-height:50px}
+#login .lk{background:none;border:0;color:#bbb;text-decoration:underline;font-size:14px;min-height:44px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:0;font-weight:600;font-size:15px;text-decoration:none}
+.btn.g{background:transparent;color:var(--ink)}
+.btn.s{min-height:38px;padding:0 12px;font-size:14px}
+.btn.r{border-color:var(--ac);background:var(--ac);color:#fff}
+.note{color:var(--mut);font-size:14px}
+.up{border:1px solid var(--line);padding:14px 16px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+.up[hidden]{display:none}
+.up h2{font-size:18px}
+.up span{font-size:15px}.up span b{font-weight:600}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:20px}
+.g{border:1px solid var(--line);display:flex;flex-direction:column}
+.gh{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+.gh h3{font-size:24px}
+.gh p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.gs{display:flex;gap:16px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+.gs b{font-weight:600}.gs .red{color:var(--ac);font-weight:600}
+.dates{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.dates button{min-height:44px;padding:4px 10px;border:1px solid var(--line);background:var(--bg);border-radius:0;font-size:14px;line-height:1.15;text-align:left}
+.dates button small{display:block;color:var(--mut);font-size:12px}
+.dates button.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dates button.done small{color:inherit;opacity:.7}
+.dates button.today{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.st{list-style:none;margin:0;padding:0}
+.st li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 18px;border-bottom:1px solid var(--line)}
+.att{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
+.att button{min-height:40px;padding:2px 8px;border:1px solid var(--line);background:transparent;border-radius:0;font-size:13px;line-height:1.15;text-align:left}
+.att button small{display:block;font-size:11px;color:var(--mut)}
+.att .yok{border-color:var(--ac);color:var(--ac)}.att .yok small{color:var(--ac);font-weight:600}
+.att .tamam small,.att .geldi small{color:var(--ink)}
+.tf{border:1px solid var(--ac);padding:14px 16px;margin-bottom:22px}
+.tf h2{font-size:18px;margin-bottom:6px}.tf ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.tf li{font-size:15px}.tf li b{font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{min-height:48px;text-align:left;padding:8px 14px;border:1px solid var(--line);background:transparent;border-radius:0;font-weight:500}
+.opts button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.st .nm{font-weight:500;overflow-wrap:anywhere}
+.st .ph{display:block;color:var(--mut);font-size:13px}
+.pay{min-height:40px;min-width:104px;border:1px solid var(--ac);background:transparent;color:var(--ac);font-weight:600;font-size:14px;border-radius:0}
+.pay.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mini{display:flex;gap:4px}
+.mini a,.mini button{color:var(--ink);display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);background:transparent;text-decoration:none;font-size:13px;font-weight:600;border-radius:0}
+.mini .x.arm{background:var(--ac);color:#fff;border-color:var(--ac);width:auto;padding:0 8px}
+.add{display:flex;gap:6px;padding:10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.add input{flex:1 1 140px;min-height:44px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;border-radius:0}
+.ga{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 16px;margin-top:auto}
+.empty{border:1px dashed var(--line);padding:32px;text-align:center;color:var(--mut)}
+dialog{border:1px solid var(--ink);border-radius:0;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog form{padding:22px;display:grid;gap:14px}
+dialog h2{font-size:26px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+label input,label select,label textarea{min-height:44px;border:1px solid var(--line);background:var(--bg);padding:8px 10px;font-size:16px;border-radius:0}
+textarea{min-height:120px;resize:vertical}
+.pv{font-size:14px;color:var(--mut)}
+.fb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;font-weight:500;display:none;z-index:9;max-width:92vw}
+#toast.on{display:block}
+#msg{width:100%;min-height:220px;font-size:15px}
+</style>
+</head>
+<body>
+<div id="login">
+  <form id="lf">
+    <h1>Kurs</h1>
+    <p>Feyza Şentürk Akademi · kurs takibi</p>
+    <label>E-posta<input id="lEmail" type="email" autocomplete="username" inputmode="email" required></label>
+    <label>Şifre<input id="lPass" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit" id="lBtn">Giriş yap</button>
+    <p id="lMsg" role="status" aria-live="polite"></p>
+    <button class="lk" type="button" id="lReset">Şifremi unuttum</button>
+  </form>
+</div>
+<header class="top">
+  <div class="wrap">
+    <div class="tl">
+      <div><h1>Kurs takibi</h1><p>Feyza Şentürk Akademi · gruplar, dersler ve ödemeler</p></div>
+      <button class="btn g" style="color:#fff;border-color:#fff" id="newG" type="button">+ Yeni grup</button>
+    </div>
+    <div class="months" id="months" role="group" aria-label="Dönem"></div>
+    <div class="figs" id="figs">
+      <div><small>Beklenen</small><b>—</b></div><div><small>Tahsil edilen</small><b>—</b></div><div class="red"><small>Kalan</small><b>—</b></div><div><small>Ödemeyen</small><b>—</b></div><div class="red"><small>Telafi bekleyen</small><b>—</b></div>
+    </div>
+    <div class="bar"><i id="barI" style="width:0"></i></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="up" id="up" hidden></div>
+  <div class="tf" id="tf" hidden></div>
+  <p class="note" id="status">Veriler yükleniyor…</p>
+  <div class="groups" id="groups"></div>
+  <div class="foot"><button class="btn s g" type="button" id="impB">Eski uygulamadan veri aktar</button><button class="btn s g" type="button" id="outB">Çıkış yap</button></div>
+</main>
+
+<dialog id="dlg">
+  <form id="gf" method="dialog">
+    <h2 id="dlgT">Yeni grup</h2>
+    <label>Kurs adı<input id="fName" value="Pratik Dikiş" required></label>
+    <div class="row">
+      <label>İlk ders tarihi<input id="fStart" type="date" required></label>
+      <label>Ders sayısı<input id="fCount" type="number" min="1" max="12" value="4" required></label>
+    </div>
+    <div class="row">
+      <label>Başlangıç saati<input id="fT1" type="time" value="10:00" required></label>
+      <label>Bitiş saati<input id="fT2" type="time" value="13:00" required></label>
+      <label>Ücret (₺)<input id="fFee" type="number" min="0" step="50" value="3500" required></label>
+    </div>
+    <label>Ders tarihleri (her satıra bir tarih, gerekirse düzeltin)<textarea id="fDates" rows="5"></textarea></label>
+    <p class="pv" id="fPv"></p>
+    <div class="fb"><button class="btn g" type="button" id="fCancel">Vazgeç</button><button class="btn" type="submit" id="fSave">Kaydet</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg2">
+  <form method="dialog" id="mf">
+    <h2 id="mT">Mesaj</h2>
+    <textarea id="msg" aria-label="Mesaj metni"></textarea>
+    <div class="fb"><button class="btn g" type="submit">Kapat</button><button class="btn" type="button" id="mCopy">Kopyala</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg3">
+  <form method="dialog" id="bf">
+    <h2>Toplu öğrenci ekle</h2>
+    <label>Her satıra bir kişi: ad soyad, isterseniz yanına telefon<textarea id="bulk" rows="8" placeholder="Hilal Yılmaz 0532 000 00 00"></textarea></label>
+    <div class="fb"><button class="btn g" type="submit">Vazgeç</button><button class="btn" type="button" id="bSave">Ekle</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg4">
+  <form method="dialog" id="af">
+    <h2 id="aT">Devam</h2>
+    <p class="pv" id="aS"></p>
+    <div class="opts" role="group" aria-label="Durum">
+      <button type="button" data-st="geldi">Geldi</button>
+      <button type="button" data-st="yok">Gelmedi · telafiye kaldı</button>
+      <button type="button" data-st="tamam">Telafi yapıldı</button>
+    </div>
+    <label>Telafi tarihi (isteğe bağlı)<input id="aD" type="date"></label>
+    <div class="fb"><button class="btn g" type="submit">Vazgeç</button><button class="btn" type="button" id="aSave">Kaydet</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg5">
+  <form method="dialog" id="impF">
+    <h2>Veri aktar</h2>
+    <p class="pv">Eski Kurs takibi uygulamasında en alttaki "Verileri kopyala" düğmesine basın, sonra buraya yapıştırın.</p>
+    <textarea id="impT" rows="8" aria-label="Aktarılacak veri"></textarea>
+    <div class="fb"><button class="btn g" type="submit">Vazgeç</button><button class="btn" type="button" id="impGo">Aktar</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import * as F from "./firebase.js";
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=ds(new Date());
+const tl=n=>Number(n||0).toLocaleString('tr-TR')+' ₺';
+const short=s=>{const d=pd(s);return `${d.getDate()} ${AY[d.getMonth()]}`};
+const mk=s=>s.slice(0,7);
+const mLabel=k=>{const [y,m]=k.split('-').map(Number);return `${AY[m-1]} ${y}`};
+const weekly=(start,n)=>{const out=[];const d=pd(start);for(let i=0;i<n;i++){out.push(ds(d));d.setDate(d.getDate()+7)}return out};
+const parseDates=t=>t.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>{let m=x.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return ds(new Date(+m[1],m[2]-1,+m[3]));m=x.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);if(m)return ds(new Date(+m[3],m[2]-1,+m[1]));return null}).filter(Boolean).sort();
+const fmtTR=s=>{const d=pd(s);return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
+
+let attCtx=null,attSt=null;
+let db=null, G=new Map(), S=new Map(), month=null, gotG=false, gotS=false, editId=null, bulkG=null, armed=null;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
+
+const gTitle=g=>{const d=g.dates?.[0];return d?`${GUN[pd(d).getDay()]} ${g.t1}–${g.t2}`:g.name};
+const gMonth=g=>g.dates?.length?mk(g.dates[0]):'';
+const studentsOf=id=>[...S.values()].filter(s=>s.gid===id).sort((a,b)=>(a.created||0)-(b.created||0)||a.name.localeCompare(b.name,'tr'));
+
+function pickMonth(){
+  const ks=[...new Set([...G.values()].map(gMonth).filter(Boolean))].sort();
+  if(month&&ks.includes(month))return ks;
+  const cur=[...G.values()].filter(g=>g.dates?.length&&g.dates[g.dates.length-1]>=today).map(gMonth).sort();
+  month=cur[0]||ks[ks.length-1]||null;return ks;
+}
+
+function render(){
+  if(!gotG||!gotS)return;
+  const ks=pickMonth();
+  $('#months').innerHTML=ks.map(k=>`<button type="button" data-m="${esc(k)}" aria-pressed="${k===month}">${esc(mLabel(k))}</button>`).join('');
+  const gs=[...G.values()].filter(g=>gMonth(g)===month).sort((a,b)=>(a.dates[0]||'').localeCompare(b.dates[0]||'')||a.t1.localeCompare(b.t1));
+  let exp=0,got=0,unpaid=0;
+  const tfl=[];
+  gs.forEach(g=>studentsOf(g.id).forEach(s=>{exp+=+g.fee||0;if(s.paid)got+=+g.fee||0;else unpaid++;
+    Object.entries(s.att||{}).forEach(([d,a])=>{if(a?.st==='yok'&&g.dates.includes(d))tfl.push({s,g,d,td:a.td||''})})}));
+  const f=$('#figs').querySelectorAll('b');
+  f[0].textContent=tl(exp);f[1].textContent=tl(got);f[2].textContent=tl(exp-got);f[3].textContent=unpaid+' kişi';f[4].textContent=tfl.length+' ders';
+  const tf=$('#tf');tf.hidden=!tfl.length;
+  tf.innerHTML=tfl.length?`<h2>Telafi bekleyenler</h2><ul>`+tfl.sort((a,b)=>(a.td||'9').localeCompare(b.td||'9')||a.d.localeCompare(b.d)).map(x=>`<li><b>${esc(x.s.name)}</b> · ${esc(gTitle(x.g))} · ${esc(short(x.d))} dersi · ${x.td?'telafi '+esc(short(x.td)+' '+GUN[pd(x.td).getDay()]):'telafi tarihi yok'}</li>`).join('')+'</ul>':'';
+  $('#barI').style.width=(exp?Math.round(got/exp*100):0)+'%';
+  // upcoming this week
+  const end=new Date();end.setDate(end.getDate()+7);const endS=ds(end);
+  const up=[];G.forEach(g=>(g.dates||[]).forEach(d=>{if(d>=today&&d<=endS&&!(g.done||[]).includes(d))up.push([d,g])}));
+  S.forEach(s=>Object.values(s.att||{}).forEach(a=>{if(a?.st==='yok'&&a.td>=today&&a.td<=endS){const g=G.get(s.gid);if(g)up.push([a.td,{t1:'',t2:'',tf:s.name,id:g.id}])}}));
+  up.sort((a,b)=>a[0].localeCompare(b[0])||a[1].t1.localeCompare(b[1].t1));
+  const u=$('#up');u.hidden=!up.length;
+  u.innerHTML=up.length?`<h2>Bu hafta</h2>`+up.map(([d,g])=>`<span><b>${esc(d===today?'Bugün':short(d)+' '+GUN[pd(d).getDay()])}</b> · ${g.tf?'Telafi: '+esc(g.tf):esc(g.t1)+'–'+esc(g.t2)+' · '+studentsOf(g.id).length+' kişi'}</span>`).join(''):'';
+  $('#status').hidden=true;
+  $('#groups').innerHTML=gs.length?gs.map(card).join(''):`<div class="empty">Henüz grup yok. Üstteki <b>+ Yeni grup</b> ile başlayın.</div>`;
+}
+
+function card(g){
+  const st=studentsOf(g.id),done=g.done||[],paid=st.filter(s=>s.paid).length;
+  const wa=s=>{let p=String(s.phone||'').replace(/\D/g,'');if(p.startsWith('0'))p='9'+p;else if(p.length===10&&p.startsWith('5'))p='90'+p;if(p.length<11)return '';
+    const t=`Merhaba ${s.name.split(' ')[0]} Hanım, ${AY[pd(g.dates[0]).getMonth()]} dönemi ${g.name} kursu ücreti ${tl(g.fee)}. Ödemenizi yaptıysanız dekontu iletebilir misiniz? Teşekkürler, Feyza Şentürk Akademi`;
+    return `https://wa.me/${p}?text=${encodeURIComponent(t)}`};
+  return `<article class="g" data-g="${esc(g.id)}">
+  <div class="gh"><h3>${esc(gTitle(g))}</h3><p>${esc(g.name)} · ${esc(mLabel(gMonth(g)))} · kişi başı ${esc(tl(g.fee))}</p>
+    <div class="gs"><span><b>${done.length}/${g.dates.length}</b> ders yapıldı</span><span><b>${paid}/${st.length}</b> ödedi</span>${st.length-paid?`<span class="red">${esc(tl((st.length-paid)*g.fee))} bekleniyor</span>`:''}</div></div>
+  <div class="dates" aria-label="Ders tarihleri: yapıldı olarak işaretlemek için dokunun">${g.dates.map((d,i)=>`<button type="button" data-a="lesson" data-d="${esc(d)}" class="${done.includes(d)?'done':''} ${d===today?'today':''}" aria-pressed="${done.includes(d)}">${esc(short(d))}<small>${done.includes(d)?'✓ yapıldı':(i+1)+'. ders'}</small></button>`).join('')}</div>
+  <ul class="st">${st.map(s=>{const w=wa(s);return `<li data-s="${esc(s.id)}"><span class="nm">${esc(s.name)}${s.phone?`<span class="ph">${esc(s.phone)}</span>`:''}</span>
+    <button type="button" class="pay ${s.paid?'on':''}" data-a="pay" aria-pressed="${!!s.paid}">${s.paid?'Ödedi ✓':'Ödemedi'}</button>
+    <span class="mini">${w&&!s.paid?`<a href="${esc(w)}" target="_blank" rel="noopener" title="WhatsApp ile hatırlat" aria-label="${esc(s.name)} için WhatsApp hatırlatması">WA</a>`:''}<button type="button" class="x ${armed===s.id?'arm':''}" data-a="delS" aria-label="${esc(s.name)} kişisini sil">${armed===s.id?'Sil?':'×'}</button></span>
+    <span class="att">${g.dates.map(d=>{const a=s.att?.[d]?.st||(done.includes(d)?'geldi':'');const lab={geldi:'✓ geldi',yok:'Gelmedi',tamam:'Telafi ✓'}[a]||'·';
+      return `<button type="button" data-a="att" data-d="${esc(d)}" class="${a}" aria-label="${esc(s.name)}, ${esc(short(d))}: ${esc(lab)}">${esc(short(d).replace(/(\S+) (\S{3})\S*/,'$1 $2'))}<small>${esc(lab)}</small></button>`}).join('')}</span></li>`}).join('')}</ul>
+  <div class="add"><input aria-label="Öğrenci adı" placeholder="Öğrenci adı" data-i="n" autocomplete="off"><input aria-label="Telefon" placeholder="Telefon" data-i="p" inputmode="tel" autocomplete="off" style="flex-basis:120px"><button class="btn s" type="button" data-a="addS">Ekle</button><button class="btn s g" type="button" data-a="bulk">Toplu</button></div>
+  <div class="ga">
+    <button class="btn s" type="button" data-a="ics">Takvim dosyası</button>
+    <button class="btn s g" type="button" data-a="msg">Grup mesajı</button>
+    <button class="btn s g" type="button" data-a="next">Sonraki dönem</button>
+    <button class="btn s g" type="button" data-a="edit">Düzenle</button>
+    <button class="btn s g ${armed===g.id?'r':''}" type="button" data-a="delG">${armed===g.id?'Grubu sil?':'Sil'}</button>
+  </div></article>`;
+}
+
+async function save(p,fn){try{await fn(db.doc(p))}catch(e){toast(e?.code==='quota_exceeded'?'Kayıt alanı dolu.':'Kaydedilemedi, tekrar deneyin.')}}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+// ICS
+function ics(g){
+  const z=n=>String(n).padStart(2,'0');
+  const utc=(d,t)=>{const [h,m]=t.split(':').map(Number);const x=pd(d);x.setHours(h-3,m);return `${x.getFullYear()}${z(x.getMonth()+1)}${z(x.getDate())}T${z(x.getHours())}${z(x.getMinutes())}00Z`};
+  const now=new Date(),st=`${now.getUTCFullYear()}${z(now.getUTCMonth()+1)}${z(now.getUTCDate())}T${z(now.getUTCHours())}${z(now.getUTCMinutes())}00Z`;
+  const e=s=>String(s).replace(/[\\,;]/g,m=>'\\'+m);
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Feyza Senturk Akademi//Kurs//TR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  g.dates.forEach((d,i)=>L.push('BEGIN:VEVENT',`UID:${g.id}-${d}@feyzasenturk.com`,`DTSTAMP:${st}`,`DTSTART:${utc(d,g.t1)}`,`DTEND:${utc(d,g.t2)}`,
+    `SUMMARY:${e(g.name)} – ${i+1}. ders`,'LOCATION:Feyza Şentürk Akademi\\, Sultan Orhan Mah.\\, Gebze','DESCRIPTION:Feyza Şentürk Akademi',
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Ders hatırlatma','TRIGGER:-PT2H','END:VALARM','END:VEVENT'));
+  L.push('END:VCALENDAR');return L.join('\r\n');
+}
+function groupMsg(g){
+  return `Merhabalar 🌸\n${AY[pd(g.dates[0]).getMonth()]} dönemi ${g.name} ders günlerimiz (${GUN[pd(g.dates[0]).getDay()]} ${g.t1}–${g.t2}):\n`+
+    g.dates.map((d,i)=>`${i+1}. ders: ${short(d)} ${GUN[pd(d).getDay()]}${(g.done||[]).includes(d)?' ✓':''}`).join('\n')+
+    `\n\nDönem ücreti ${tl(g.fee)}. Ödeme yapınca dekontu buraya iletebilirsiniz.\nTakvime eklemek için gönderdiğim takvim dosyasına dokunmanız yeterli.\nFeyza Şentürk Akademi`;
+}
+
+// clicks
+$('#months').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){month=b.dataset.m;armed=null;render()}});
+$('#groups').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,card=b.closest('[data-g]'),g=G.get(card?.dataset.g);if(!g)return;
+  const li=b.closest('[data-s]'),s=li&&S.get(li.dataset.s);
+  if(a!=='delS'&&a!=='delG')armed=null;
+  if(a==='lesson'){const d=b.dataset.d,done=new Set(g.done||[]);done.has(d)?done.delete(d):done.add(d);await save('groups/'+g.id,r=>r.update({done:[...done].sort()}))}
+  if(a==='pay'&&s){await save('students/'+s.id,r=>r.update({paid:!s.paid,paidAt:s.paid?null:today}))}
+  if(a==='delS'&&s){if(armed===s.id){armed=null;await save('students/'+s.id,r=>r.delete());toast(s.name+' silindi')}else{armed=s.id;render()}}
+  if(a==='addS'){const n=card.querySelector('[data-i=n]'),p=card.querySelector('[data-i=p]');const name=n.value.trim();if(!name){n.focus();return}
+    const phone=p.value.trim(),id=newId();n.value='';p.value='';await save('students/'+id,r=>r.set({gid:g.id,name,phone,paid:false,created:Date.now()}));n.focus()}
+  if(a==='att'&&s){const d=b.dataset.d,cur=s.att?.[d]||{};attCtx={sid:s.id,d};attSt=cur.st||((g.done||[]).includes(d)?'geldi':'');
+    $('#aT').textContent=s.name;$('#aS').textContent=`${short(d)} ${GUN[pd(d).getDay()]} dersi · ${gTitle(g)}`;$('#aD').value=cur.td||'';markOpts();$('#dlg4').showModal()}
+  if(a==='bulk'){bulkG=g.id;$('#bulk').value='';$('#dlg3').showModal()}
+  if(a==='ics'){const name=`${AY[pd(g.dates[0]).getMonth()]}-${GUN[pd(g.dates[0]).getDay()]}-${g.t1.replace(':','')}.ics`.toLowerCase().replace(/ç/g,'c').replace(/ş/g,'s').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o');
+    const file=new File([ics(g)],name,{type:'text/calendar'});
+    if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Ders takvimi'});return}catch(e){if(e?.name==='AbortError')return}}
+    const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Takvim dosyası hazırlandı')}
+  if(a==='msg')showMsg('Grup mesajı',groupMsg(g));
+  if(a==='next'){const last=g.dates[g.dates.length-1],d=pd(last);d.setDate(d.getDate()+7);const nid=newId();
+    const ng={name:g.name,t1:g.t1,t2:g.t2,fee:g.fee,dates:weekly(ds(d),g.dates.length),done:[],created:Date.now()};
+    await save('groups/'+nid,r=>r.set(ng));
+    for(const s0 of studentsOf(g.id)){const sid=newId();await save('students/'+sid,r=>r.set({gid:nid,name:s0.name,phone:s0.phone||'',paid:false,created:s0.created||Date.now()}))}
+    month=mk(ng.dates[0]);toast('Sonraki dönem oluşturuldu: '+short(ng.dates[0]))}
+  if(a==='edit')openDlg(g);
+  if(a==='delG'){if(armed===g.id){armed=null;for(const s0 of studentsOf(g.id))await save('students/'+s0.id,r=>r.delete());await save('groups/'+g.id,r=>r.delete());toast('Grup silindi')}else{armed=g.id;render()}}
+});
+$('#groups').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.add input')){e.preventDefault();e.target.closest('.add').querySelector('[data-a=addS]').click()}});
+
+function markOpts(){document.querySelectorAll('#dlg4 [data-st]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.st===attSt))}
+document.querySelector('#dlg4 .opts').addEventListener('click',e=>{const x=e.target.closest('[data-st]');if(x){attSt=x.dataset.st;markOpts()}});
+$('#aSave').addEventListener('click',async()=>{if(!attCtx||!attSt){toast('Bir durum seçin');return}
+  const s=S.get(attCtx.sid);if(!s)return;const td=$('#aD').value||'';
+  await save('students/'+s.id,r=>r.update({att:{[attCtx.d]:{st:attSt,td}}}));$('#dlg4').close();
+  toast(attSt==='yok'?'Telafiye eklendi':attSt==='tamam'?'Telafi yapıldı olarak işaretlendi':'Geldi olarak işaretlendi')});
+function showMsg(t,m){$('#mT').textContent=t;$('#msg').value=m;$('#dlg2').showModal()}
+$('#mCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msg').value);toast('Kopyalandı, WhatsApp grubuna yapıştırın')}catch(_){$('#msg').select();toast('Metni seçip kopyalayın')}});
+
+$('#bSave').addEventListener('click',async()=>{
+  const lines=$('#bulk').value.replace(/[\u200e\u200f\u202a-\u202e]/g,'').split('\n').map(x=>x.trim()).filter(Boolean);const base=Date.now();
+  for(const [i,l] of lines.entries()){const m=l.match(/^(.*?)[\s,;:-]*((?:\+?\d[\d\s()-]{8,}\d))?$/);const name=(m?.[1]||l).trim(),phone=(m?.[2]||'').trim();if(!name)continue;
+    const id=newId();await save('students/'+id,r=>r.set({gid:bulkG,name,phone,paid:false,created:base+i}))}
+  $('#dlg3').close();toast(lines.length+' kişi eklendi');
+});
+
+// group dialog
+const syncDates=()=>{if(!$('#fStart').value)return;$('#fDates').value=weekly($('#fStart').value,Math.max(1,Math.min(12,+$('#fCount').value||4))).map(fmtTR).join('\n');pv()};
+const pv=()=>{const d=parseDates($('#fDates').value);$('#fPv').textContent=d.length?`${d.length} ders · ${d.map(short).join(', ')}`:'Tarih yok'};
+$('#fStart').addEventListener('change',syncDates);$('#fCount').addEventListener('change',syncDates);$('#fDates').addEventListener('input',pv);
+function openDlg(g){editId=g?.id||null;$('#dlgT').textContent=g?'Grubu düzenle':'Yeni grup';
+  $('#fName').value=g?.name||'Pratik Dikiş';$('#fT1').value=g?.t1||'10:00';$('#fT2').value=g?.t2||'13:00';$('#fFee').value=g?.fee??3500;
+  $('#fStart').value=g?.dates?.[0]||'';$('#fCount').value=g?.dates?.length||4;$('#fDates').value=(g?.dates||[]).map(fmtTR).join('\n');pv();$('#dlg').showModal()}
+$('#newG').addEventListener('click',()=>openDlg(null));
+$('#fCancel').addEventListener('click',()=>$('#dlg').close());
+$('#gf').addEventListener('submit',async e=>{e.preventDefault();if(!db){toast('Veriler bağlanmadı');return}
+  const dates=parseDates($('#fDates').value);if(!dates.length){toast('En az bir ders tarihi girin');return}
+  const body={name:$('#fName').value.trim()||'Pratik Dikiş',t1:$('#fT1').value,t2:$('#fT2').value,fee:+$('#fFee').value||0,dates};
+  if(editId){const old=G.get(editId);body.done=(old?.done||[]).filter(d=>dates.includes(d));await save('groups/'+editId,r=>r.update(body))}
+  else{body.done=[];body.created=Date.now();const id=newId();await save('groups/'+id,r=>r.set(body))}
+  month=mk(dates[0]);$('#dlg').close();render()});
+
+
+// firebase
+const app=F.initializeApp({apiKey:"AIzaSyDcJMwSRTSg9y1kTwZ5dxxoB20D393mwtg",authDomain:"feyzasenturk-kurs.firebaseapp.com",projectId:"feyzasenturk-kurs",storageBucket:"feyzasenturk-kurs.firebasestorage.app",messagingSenderId:"301208522989",appId:"1:301208522989:web:0f3733a4628b46d9217ce4"});
+const auth=F.getAuth(app);
+let fs;try{fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(_){fs=F.initializeFirestore(app,{})}
+const ref=p=>F.doc(fs,...p.split('/'));
+db={doc:p=>({set:d=>F.setDoc(ref(p),d),delete:()=>F.deleteDoc(ref(p)),
+  update:d=>{const args=[];for(const [k,v] of Object.entries(d)){if(k==='att'&&v&&typeof v==='object')for(const [dk,dv] of Object.entries(v))args.push(new F.FieldPath('att',dk),dv);else args.push(k,v)}return F.updateDoc(ref(p),...args)}})};
+let unsub=[];
+const start=()=>{const timer=setTimeout(()=>{if(!gotG||!gotS){$('#status').hidden=false;$('#status').textContent='Verilere henüz ulaşılamadı. İnternet bağlantınızı kontrol edin.'}},10000);
+  const fail=e=>{clearTimeout(timer);$('#status').hidden=false;$('#status').textContent='Verilere bağlanılamadı ('+(e?.code||'hata')+').'};
+  unsub.push(F.onSnapshot(F.collection(fs,'groups'),{includeMetadataChanges:false},q=>{G=new Map(q.docs.map(d=>[d.id,{id:d.id,...d.data()}]));gotG=true;clearTimeout(timer);render()},fail));
+  unsub.push(F.onSnapshot(F.collection(fs,'students'),q=>{S=new Map(q.docs.map(d=>[d.id,{id:d.id,...d.data()}]));gotS=true;render()},fail));};
+F.onAuthStateChanged(auth,u=>{if(u){$('#login').hidden=true;if(!unsub.length)start()}else{unsub.forEach(f=>f());unsub=[];gotG=gotS=false;G=new Map();S=new Map();$('#groups').innerHTML='';$('#status').hidden=false;$('#status').textContent='Veriler yükleniyor…';$('#login').hidden=false}});
+const ERR={'auth/invalid-credential':'E-posta ya da şifre yanlış.','auth/wrong-password':'Şifre yanlış.','auth/user-not-found':'Bu e-posta ile kullanıcı yok.','auth/too-many-requests':'Çok fazla deneme yapıldı. Biraz bekleyin.','auth/network-request-failed':'İnternet bağlantısı yok.'};
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();$('#lMsg').textContent='Giriş yapılıyor…';$('#lBtn').disabled=true;
+  try{await F.setPersistence(auth,F.browserLocalPersistence);await F.signInWithEmailAndPassword(auth,$('#lEmail').value.trim(),$('#lPass').value);$('#lPass').value='';$('#lMsg').textContent=''}
+  catch(err){$('#lMsg').textContent=ERR[err?.code]||'Giriş yapılamadı.'}finally{$('#lBtn').disabled=false}});
+$('#lReset').addEventListener('click',async()=>{const m=$('#lEmail').value.trim();if(!m){$('#lMsg').textContent='Önce e-postanızı yazın.';return}
+  try{await F.sendPasswordResetEmail(auth,m);$('#lMsg').textContent='Şifre yenileme bağlantısı e-postanıza gönderildi.'}catch(_){$('#lMsg').textContent='Gönderilemedi. E-postayı kontrol edin.'}});
+$('#outB').addEventListener('click',()=>F.signOut(auth));
+$('#impB').addEventListener('click',()=>{$('#impT').value='';$('#dlg5').showModal()});
+$('#impGo').addEventListener('click',async()=>{let d;try{d=JSON.parse($('#impT').value.trim())}catch(_){toast('Veri okunamadı. Tamamını yapıştırdığınızdan emin olun.');return}
+  const gs=Array.isArray(d?.groups)?d.groups:[],ss=Array.isArray(d?.students)?d.students:[];if(!gs.length&&!ss.length){toast('Aktarılacak veri yok');return}
+  const clean=o=>{const x={};for(const [k,v] of Object.entries(o))if(k!=='id'&&v!==undefined)x[k]=v;return x};
+  const all=[...gs.map(g=>['groups',g]),...ss.map(x=>['students',x])].filter(([,o])=>o&&typeof o.id==='string'&&/^[\w.-]{1,100}$/.test(o.id));
+  for(let i=0;i<all.length;i+=400){const b=F.writeBatch(fs);all.slice(i,i+400).forEach(([c,o])=>b.set(F.doc(fs,c,o.id),clean(o)));await b.commit()}
+  $('#dlg5').close();toast(`${gs.length} grup ve ${ss.length} öğrenci aktarıldı`)});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
