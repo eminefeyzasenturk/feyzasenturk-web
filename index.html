@@ -343,6 +343,15 @@ footer,:root[data-theme=dark] footer{background:var(--tint);color:var(--soft);bo
 .copy{border-top:1px solid var(--line)}
 .logo small{opacity:1;color:var(--soft)}
 #lb::backdrop{background:#1c1b1ae6}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin:clamp(20px,3vw,36px) 0 clamp(24px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.strip::-webkit-scrollbar{display:none}
+.strip a{display:grid;gap:8px;text-decoration:none;scroll-snap-align:start;color:var(--ink)}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#fff;transition:transform .4s}
+.strip a:hover img{transform:translateY(-4px)}
+.strip span{font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.strip{grid-auto-columns:42%;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}}
+.hero-btns{margin:0 0 clamp(24px,3vw,40px)}
+#v-home>.band.co{min-height:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -374,7 +383,11 @@ footer,:root[data-theme=dark] footer{background:var(--tint);color:var(--soft);bo
     <div class="wrap hero solo">
       <div>
         <h1>Feyza <em>Şentürk</em></h1>
-        <p class="role" aria-hidden="true"></p>
+        <div class="strip" aria-label="Seçili çalışmalar"><a href="#projeler"><img src="img/06.jpeg" alt="Reincarnation" loading="eager"><span>Reincarnation</span></a><a href="#projeler"><img src="img/38.jpeg" alt="Ham ve Yapay Arasında" loading="eager"><span>Ham ve Yapay Arasında</span></a><a href="#sanat"><img src="img/18.jpeg" alt="Woven Art in Horizona" loading="eager"><span>Woven Art in Horizona</span></a><a href="#giyilebilir-teknolojiler"><img src="img/thermora-t1.jpeg" alt="Thermora" loading="eager"><span>Thermora</span></a><a href="#sanat"><img src="img/14.jpeg" alt="Weaving Roll" loading="eager"><span>Weaving Roll</span></a><a href="#sanat"><img src="img/24.jpeg" alt="Woven Art in" loading="eager"><span>Woven Art in</span></a></div>
+        <div class="btns hero-btns">
+          <a class="btn" href="#atolye" data-go="kayit">Kursa kayıt ol</a>
+          <a class="btn ghost" href="https://www.instagram.com/feyzasenturkcom/" target="_blank" rel="noopener">Instagram'da takip et ↗</a>
+        </div>
         <div class="paths">
           <a href="#projeler"><small>Tasarım ve sanat</small><b>Koleksiyonlar, dokuma ve sanat çalışmaları</b><span>Projeleri gör →</span></a>
           <a href="#atolye"><small>Eğitim</small><b>Feyza Şentürk Akademi'de dikiş, moda ve tasarım dersleri</b><span>Atölyeyi gör →</span></a>
@@ -860,6 +873,7 @@ for(const a of $$('[data-j]')) a.addEventListener('click',e=>{e.preventDefault()
   n.innerHTML='WhatsApp açılıyor. Açılmazsa <a href="'+url+'" target="_blank" rel="noopener" style="color:inherit">buraya dokunun</a>.';
   location.href=url;});}
 
+for(const a of $$('[data-go]'))a.addEventListener('click',()=>setTimeout(()=>document.getElementById(a.dataset.go)?.scrollIntoView({behavior:'smooth'}),120));
 // hamburger
 const hd=$('header'), mb=$('#mb');
 const setMenu=o=>{hd.classList.toggle('open',o);document.body.classList.toggle('lock',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç');document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')};
