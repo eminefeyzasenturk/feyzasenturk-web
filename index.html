@@ -372,6 +372,25 @@ header.open #nav{display:grid!important;grid-template-columns:1fr;align-content:
 .sa:hover{background:var(--ink);color:#fff}
 .sa-l{left:-14px}.sa-r{right:-14px}
 @media(max-width:760px){.sa{display:none}}
+.pf-band{background:#fff;border-top:1px solid var(--line)}
+.pf-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
+.pf-head h2{font-size:clamp(32px,4.4vw,56px)}
+.pf-hint{color:var(--soft);margin:0}
+.pf-stage{position:relative;max-width:1100px;margin:0 auto}
+#book{margin:0 auto}
+#book .pg{background:#fff}
+#book .pg img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}
+.pf-ctl span{font-weight:700;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.pf-b{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 18px/1 Manrope,sans-serif;cursor:pointer}
+.pf-b:hover{background:var(--ink);color:#fff}
+.pf-fs{min-height:48px}
+.pf-x{display:none}
+.pf-stage.big{position:fixed;inset:0;z-index:60;max-width:none;background:#1c1b1a;padding:56px 16px 16px;display:flex;flex-direction:column;justify-content:center}
+.pf-stage.big #book{width:min(100%,calc((100svh - 150px)*2))}
+.pf-stage.big .pf-ctl span{color:#fff}
+.pf-stage.big .pf-fs{display:none}
+.pf-stage.big .pf-x{display:block;position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -412,7 +431,8 @@ header.open #nav{display:grid!important;grid-template-columns:1fr;align-content:
         <h1>Feyza <em>Şentürk</em></h1>
         <div class="strip-w"><div class="strip" id="strip" aria-label="Seçili çalışmalar"><a href="#sanat"><img src="img/g-weavingroll.jpeg" alt="Weaving Roll" loading="eager"><span>Weaving Roll</span></a><a href="#projeler"><img src="img/g-hamyapay.jpeg" alt="Ham ve Yapay Arasında" loading="eager"><span>Ham ve Yapay Arasında</span></a><a href="#sanat"><img src="img/g-horizona.jpeg" alt="Woven Horizona" loading="eager"><span>Woven Horizona</span></a><a href="#projeler"><img src="img/g-reincarnation.jpeg" alt="Reincarnation" loading="eager"><span>Reincarnation</span></a><a href="#sanat"><img src="img/g-memory.jpeg" alt="Memory of the Soil" loading="eager"><span>Memory of the Soil</span></a><a href="#sanat"><img src="img/g-doku.jpeg" alt="Dokuma dokuları" loading="lazy"><span>Dokuma dokuları</span></a><a href="#sanat"><img src="img/g-weavingroll-ust.jpeg" alt="Weaving Roll · üstten" loading="lazy"><span>Weaving Roll · üstten</span></a><a href="#sanat"><img src="img/g-horizona-plan.jpeg" alt="Woven Horizona · dokuma planı" loading="lazy"><span>Woven Horizona · dokuma planı</span></a><a href="#sanat"><img src="img/g-memory-plan.jpeg" alt="Memory of the Soil · dokuma planı" loading="lazy"><span>Memory of the Soil · dokuma planı</span></a></div><button type="button" class="sa sa-l" aria-label="Önceki">←</button><button type="button" class="sa sa-r" aria-label="Sonraki">→</button></div>
         <div class="btns hero-btns">
-          <a class="btn" href="#atolye" data-go="kayit">Kursa kayıt ol</a>
+          <a class="btn" href="#" data-go="portfolyo">Portfolyoyu incele</a>
+          <a class="btn ghost" href="#atolye" data-go="kayit">Kursa kayıt ol</a>
           <a class="btn ghost" href="https://www.instagram.com/feyzasenturkcom/" target="_blank" rel="noopener">Instagram'da takip et ↗</a>
         </div>
         <div class="paths">
@@ -424,6 +444,24 @@ header.open #nav{display:grid!important;grid-template-columns:1fr;align-content:
     </div>
   </div>
 
+  <div class="band pf-band" id="portfolyo">
+    <div class="wrap">
+      <div class="pf-head">
+        <div><p class="kicker">Portfolyo</p><h2>Sayfaları çevirin</h2></div>
+        <p class="pf-hint">Köşeden tutup sürükleyin ya da oklara dokunun.</p>
+      </div>
+      <div class="pf-stage">
+        <button type="button" class="pf-x" aria-label="Kapat">×</button>
+        <div id="book"><div class="pg"><img src="portfolyo/s01.jpg" alt="Portfolyo sayfa 1" loading="eager" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s03.jpg" alt="Portfolyo sayfa 2" loading="eager" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s04.jpg" alt="Portfolyo sayfa 3" loading="eager" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s05.jpg" alt="Portfolyo sayfa 4" loading="eager" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s06.jpg" alt="Portfolyo sayfa 5" loading="eager" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s07.jpg" alt="Portfolyo sayfa 6" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s08.jpg" alt="Portfolyo sayfa 7" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s09.jpg" alt="Portfolyo sayfa 8" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s10.jpg" alt="Portfolyo sayfa 9" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s11.jpg" alt="Portfolyo sayfa 10" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s12.jpg" alt="Portfolyo sayfa 11" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s13.jpg" alt="Portfolyo sayfa 12" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s14.jpg" alt="Portfolyo sayfa 13" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s15.jpg" alt="Portfolyo sayfa 14" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s16.jpg" alt="Portfolyo sayfa 15" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s17.jpg" alt="Portfolyo sayfa 16" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s18.jpg" alt="Portfolyo sayfa 17" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s19.jpg" alt="Portfolyo sayfa 18" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s20.jpg" alt="Portfolyo sayfa 19" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s21.jpg" alt="Portfolyo sayfa 20" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s22.jpg" alt="Portfolyo sayfa 21" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s23.jpg" alt="Portfolyo sayfa 22" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s24.jpg" alt="Portfolyo sayfa 23" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s25.jpg" alt="Portfolyo sayfa 24" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s26.jpg" alt="Portfolyo sayfa 25" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s27.jpg" alt="Portfolyo sayfa 26" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s28.jpg" alt="Portfolyo sayfa 27" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s29.jpg" alt="Portfolyo sayfa 28" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s30.jpg" alt="Portfolyo sayfa 29" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s31.jpg" alt="Portfolyo sayfa 30" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s32.jpg" alt="Portfolyo sayfa 31" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s33.jpg" alt="Portfolyo sayfa 32" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s34.jpg" alt="Portfolyo sayfa 33" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s35.jpg" alt="Portfolyo sayfa 34" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s36.jpg" alt="Portfolyo sayfa 35" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s37.jpg" alt="Portfolyo sayfa 36" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s38.jpg" alt="Portfolyo sayfa 37" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s39.jpg" alt="Portfolyo sayfa 38" loading="lazy" width="1000" height="1000"></div><div class="pg"><img src="portfolyo/s40.jpg" alt="Portfolyo sayfa 39" loading="lazy" width="1000" height="1000"></div></div>
+        <div class="pf-ctl">
+          <button type="button" class="pf-b" id="pfPrev" aria-label="Önceki sayfa">←</button>
+          <span id="pfN">1 / 39</span>
+          <button type="button" class="pf-b" id="pfNext" aria-label="Sonraki sayfa">→</button>
+          <button type="button" class="btn ghost pf-fs" id="pfFs">Büyüt</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ PROJELER ============ -->
@@ -955,6 +993,32 @@ function show(){
 window.addEventListener('hashchange',show);
 show();
 }
+</script>
+<script src="portfolyo/page-flip.js" defer></script>
+<script>
+(()=>{
+  const book=document.getElementById('book'); if(!book) return;
+  const stage=book.closest('.pf-stage'), n=document.getElementById('pfN');
+  const imgs=[...book.querySelectorAll('img')], total=imgs.length;
+  let pf=null;
+  const warm=i=>{for(let k=Math.max(0,i-2);k<Math.min(total,i+6);k++) imgs[k].loading='eager'};
+  function init(){
+    if(pf||!window.St||!book.offsetWidth) return;
+    pf=new St.PageFlip(book,{width:500,height:500,size:'stretch',minWidth:240,maxWidth:1000,minHeight:240,maxHeight:1000,showCover:true,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.35,flippingTime:750,drawShadow:true});
+    pf.loadFromHTML(book.querySelectorAll('.pg'));
+    pf.on('flip',e=>{n.textContent=(e.data+1)+' / '+total;warm(e.data)});
+  }
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){warm(0);init()}},{rootMargin:'300px'});
+  io.observe(book);
+  window.addEventListener('load',()=>{if(book.offsetWidth&&book.getBoundingClientRect().top<innerHeight+300)init()});
+  window.addEventListener('hashchange',()=>setTimeout(()=>{init();pf&&pf.update()},80));
+  document.getElementById('pfPrev').onclick=()=>pf&&pf.flipPrev();
+  document.getElementById('pfNext').onclick=()=>pf&&pf.flipNext();
+  const big=on=>{stage.classList.toggle('big',on);document.body.classList.toggle('lock',on);setTimeout(()=>{pf&&pf.update();window.dispatchEvent(new Event('resize'))},60)};
+  document.getElementById('pfFs').onclick=()=>big(true);
+  stage.querySelector('.pf-x').onclick=()=>big(false);
+  addEventListener('keydown',e=>{if(!pf)return;if(e.key==='Escape'&&stage.classList.contains('big'))big(false);if(stage.classList.contains('big')){if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev()}});
+})();
 </script>
 </body>
 </html>
