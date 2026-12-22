@@ -111,7 +111,7 @@ textarea{min-height:120px;resize:vertical}
 </style>
 </head>
 <body>
-<div id="login">
+<div id="login" hidden>
   <form id="lf">
     <h1>Kurs</h1>
     <p>Feyza Şentürk Akademi · kurs takibi</p>
@@ -370,7 +370,7 @@ $('#gf').addEventListener('submit',async e=>{e.preventDefault();if(!db){toast('V
 
 // firebase
 const app=F.initializeApp({apiKey:"AIzaSyDcJMwSRTSg9y1kTwZ5dxxoB20D393mwtg",authDomain:"feyzasenturk-kurs.firebaseapp.com",projectId:"feyzasenturk-kurs",storageBucket:"feyzasenturk-kurs.firebasestorage.app",messagingSenderId:"301208522989",appId:"1:301208522989:web:0f3733a4628b46d9217ce4"});
-const auth=F.getAuth(app);
+const auth=F.initializeAuth?F.getAuth(app):F.getAuth(app);F.setPersistence(auth,F.browserLocalPersistence).catch(()=>{});
 let fs;try{fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(_){fs=F.initializeFirestore(app,{})}
 const ref=p=>F.doc(fs,...p.split('/'));
 db={doc:p=>({set:d=>F.setDoc(ref(p),d),delete:()=>F.deleteDoc(ref(p)),
