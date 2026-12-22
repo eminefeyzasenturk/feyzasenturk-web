@@ -408,6 +408,9 @@ header.open #nav{display:grid!important;grid-template-columns:1fr;align-content:
 .addr,.modes div{background:var(--kh-l)}
 #nav a:hover{color:var(--kh)!important}
 .chk input{accent-color:var(--kh)}
+#v-home>.band.co:first-child{padding-block:clamp(28px,4vw,52px)}
+#v-home .hero.solo h1{font-size:clamp(40px,6vw,76px);line-height:1}
+#v-home>.band.co:first-child+.pf-band{padding-top:clamp(28px,4vw,48px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -446,7 +449,6 @@ header.open #nav{display:grid!important;grid-template-columns:1fr;align-content:
     <div class="wrap hero solo">
       <div>
         <h1>Feyza <em>Şentürk</em></h1>
-        <div class="strip-w"><div class="strip" id="strip" aria-label="Seçili çalışmalar"><a href="#sanat"><img src="img/g-weavingroll.jpeg" alt="Weaving Roll" loading="eager"></a><a href="#projeler"><img src="img/g-hamyapay.jpeg" alt="Ham ve Yapay Arasında" loading="eager"></a><a href="#sanat"><img src="img/g-horizona.jpeg" alt="Woven Horizona" loading="eager"></a><a href="#projeler"><img src="img/g-reincarnation.jpeg" alt="Reincarnation" loading="eager"></a><a href="#sanat"><img src="img/g-memory.jpeg" alt="Memory of the Soil" loading="eager"></a><a href="#sanat"><img src="img/g-doku.jpeg" alt="Dokuma dokuları" loading="lazy"></a><a href="#sanat"><img src="img/g-weavingroll-ust.jpeg" alt="Weaving Roll · üstten" loading="lazy"></a><a href="#sanat"><img src="img/g-horizona-plan.jpeg" alt="Woven Horizona · dokuma planı" loading="lazy"></a><a href="#sanat"><img src="img/g-memory-plan.jpeg" alt="Memory of the Soil · dokuma planı" loading="lazy"></a></div><button type="button" class="sa sa-l" aria-label="Önceki">←</button><button type="button" class="sa sa-r" aria-label="Sonraki">→</button></div>
       </div>
     </div>
   </div>
@@ -1027,6 +1029,8 @@ show();
     pf=new St.PageFlip(book,{width:500,height:500,size:'stretch',minWidth:240,maxWidth:1000,minHeight:240,maxHeight:1000,showCover:true,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.35,flippingTime:750,drawShadow:true});
     pf.loadFromHTML(book.querySelectorAll('.pg'));
     pf.on('flip',e=>{n.textContent=(e.data+1)+' / '+total;warm(e.data)});
+    const ctr=()=>{const st=book.querySelector('.stf__block')||book;const closed=pf.getCurrentPageIndex()===0&&pf.getOrientation()==='landscape';st.style.transition='transform .5s ease';st.style.transform=closed?'translateX(-25%)':''};
+    pf.on('flip',ctr);pf.on('changeOrientation',ctr);pf.on('changeState',e=>{if(e.data==='flipping'||e.data==='user_fold'){const st=book.querySelector('.stf__block');if(st&&pf.getCurrentPageIndex()===0)st.style.transform=''}else ctr()});ctr();
   }
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){warm(0);init()}},{rootMargin:'300px'});
   io.observe(book);
