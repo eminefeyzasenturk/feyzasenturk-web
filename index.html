@@ -366,6 +366,12 @@ header.open #nav{display:grid!important;grid-template-columns:1fr;align-content:
 .ncol+.ncol a{font-size:clamp(22px,2.8vw,32px)!important}
 @media(max-width:819px){header.open #nav{row-gap:20px;padding-top:16px}#nav a{font-size:24px;padding:9px 0}.ncol+.ncol a{font-size:20px!important}}
 .dk-img.dk-logo img{aspect-ratio:1/1;max-width:460px;margin-inline:auto;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.strip-w{position:relative}
+@media(min-width:761px){.strip{grid-auto-columns:calc((100% - 48px)/5)}}
+.sa{position:absolute;top:calc(50% - 34px);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 18px/1 Manrope,sans-serif;cursor:pointer;box-shadow:0 6px 18px -8px #0004;z-index:2}
+.sa:hover{background:var(--ink);color:#fff}
+.sa-l{left:-14px}.sa-r{right:-14px}
+@media(max-width:760px){.sa{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -404,7 +410,7 @@ header.open #nav{display:grid!important;grid-template-columns:1fr;align-content:
     <div class="wrap hero solo">
       <div>
         <h1>Feyza <em>Şentürk</em></h1>
-        <div class="strip" aria-label="Seçili çalışmalar"><a href="#projeler"><img src="img/06.jpeg" alt="Reincarnation" loading="eager"><span>Reincarnation</span></a><a href="#projeler"><img src="img/38.jpeg" alt="Ham ve Yapay Arasında" loading="eager"><span>Ham ve Yapay Arasında</span></a><a href="#sanat"><img src="img/18.jpeg" alt="Woven Art in Horizona" loading="eager"><span>Woven Art in Horizona</span></a><a href="#sanat"><img src="img/14.jpeg" alt="Weaving Roll" loading="eager"><span>Weaving Roll</span></a><a href="#sanat"><img src="img/24.jpeg" alt="Woven Art in" loading="eager"><span>Woven Art in</span></a></div>
+        <div class="strip-w"><div class="strip" id="strip" aria-label="Seçili çalışmalar"><a href="#sanat"><img src="img/g-weavingroll.jpeg" alt="Weaving Roll" loading="eager"><span>Weaving Roll</span></a><a href="#projeler"><img src="img/g-hamyapay.jpeg" alt="Ham ve Yapay Arasında" loading="eager"><span>Ham ve Yapay Arasında</span></a><a href="#sanat"><img src="img/g-horizona.jpeg" alt="Woven Horizona" loading="eager"><span>Woven Horizona</span></a><a href="#projeler"><img src="img/g-reincarnation.jpeg" alt="Reincarnation" loading="eager"><span>Reincarnation</span></a><a href="#sanat"><img src="img/g-memory.jpeg" alt="Memory of the Soil" loading="eager"><span>Memory of the Soil</span></a><a href="#sanat"><img src="img/g-doku.jpeg" alt="Dokuma dokuları" loading="lazy"><span>Dokuma dokuları</span></a><a href="#sanat"><img src="img/g-weavingroll-ust.jpeg" alt="Weaving Roll · üstten" loading="lazy"><span>Weaving Roll · üstten</span></a><a href="#sanat"><img src="img/g-horizona-plan.jpeg" alt="Woven Horizona · dokuma planı" loading="lazy"><span>Woven Horizona · dokuma planı</span></a><a href="#sanat"><img src="img/g-memory-plan.jpeg" alt="Memory of the Soil · dokuma planı" loading="lazy"><span>Memory of the Soil · dokuma planı</span></a></div><button type="button" class="sa sa-l" aria-label="Önceki">←</button><button type="button" class="sa sa-r" aria-label="Sonraki">→</button></div>
         <div class="btns hero-btns">
           <a class="btn" href="#atolye" data-go="kayit">Kursa kayıt ol</a>
           <a class="btn ghost" href="https://www.instagram.com/feyzasenturkcom/" target="_blank" rel="noopener">Instagram'da takip et ↗</a>
@@ -929,6 +935,7 @@ for(const a of $$('[data-j]')) a.addEventListener('click',e=>{e.preventDefault()
   location.href=url;});}
 
 for(const a of $$('[data-go]'))a.addEventListener('click',()=>setTimeout(()=>document.getElementById(a.dataset.go)?.scrollIntoView({behavior:'smooth'}),120));
+{const st=$('#strip');if(st){for(const b of $$('.sa'))b.addEventListener('click',()=>st.scrollBy({left:(b.classList.contains('sa-l')?-1:1)*st.clientWidth*.8,behavior:'smooth'}))}}
 // hamburger
 const hd=$('header'), mb=$('#mb');
 const setMenu=o=>{hd.classList.toggle('open',o);document.body.classList.toggle('lock',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç');document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')};
