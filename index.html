@@ -11,7 +11,7 @@
 <meta name="description" content="Feyza Şentürk — tekstil, moda, sanat ve teknolojinin kesişiminde çalışan disiplinlerarası tasarımcı.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fcf8f7,#150d18);
@@ -299,6 +299,50 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
 .portre img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 @media(max-width:760px){.portre{justify-self:stretch}}
 .portre img{border-radius:0;box-shadow:none}
+
+/* ===== açık tema (kurs uygulamasıyla aynı düzen) ===== */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#1c1b1a;--soft:#6f6b66;--line:#e8e4df;--tint:#f6f3ef;--co:#f6f3ef;--co-ink:#1c1b1a;--ac:#d6281e;--pale:#6f6b66;--r:12px}
+body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.rows b,.about .lead,.tile span,.quote,.ft h3{font-family:Manrope,system-ui,sans-serif;font-style:normal}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.co{background:var(--co);color:var(--ink)}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+#mb i{background:var(--ink)}
+#nav{background:#fff;border-top:1px solid var(--line)}
+#nav a{color:var(--ink)!important;border-bottom:1px solid var(--line);font-weight:700}
+#nav a[aria-current]{color:var(--soft)!important}
+.hero .who,.ph p,.info small,.note,.modes small,.addr small,.paths small{color:var(--soft)}
+.hero h2::before{background:var(--ink)}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:var(--r);font-weight:700}
+.btn.ghost,.btn.ghost2{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+.quote{font-weight:700;letter-spacing:-.03em}
+.quote::before{color:var(--ac)}
+.toc a{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.toc a:hover{background:var(--ink);color:#fff}
+.paths{background:none;border:0;gap:12px}
+.paths a{background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--ink);min-height:170px}
+.paths a:hover{background:#fff;border-color:var(--ink)}
+.paths a:hover span{color:var(--ac)}
+.info li{border-top:1px solid var(--line)}
+input,textarea,select{background-color:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r)}
+select{background-image:linear-gradient(45deg,transparent 50%,#1c1b1a 50%),linear-gradient(-45deg,transparent 50%,#1c1b1a 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+#v-home>.band.co{min-height:calc(88svh - var(--hh,69px))}
+.co .sub{color:var(--soft)}
+.addr{background:var(--tint);color:var(--ink);border-radius:16px}
+.modes div{background:var(--tint);color:var(--ink);border-radius:16px}
+.modes{gap:12px}
+.pcard .im,.about img,.gal button,.dk-img img,#lb img,.tile{border-radius:16px}
+.work .yr{border-radius:999px}
+.tags span{border-radius:999px}
+.tile span{font-weight:700}
+footer,:root[data-theme=dark] footer{background:var(--tint);color:var(--soft);border-top:1px solid var(--line)}
+.ft .logo,.ft h3{color:var(--ink)}
+.ft a:hover{color:var(--ink)}
+.copy{border-top:1px solid var(--line)}
+.logo small{opacity:1;color:var(--soft)}
+#lb::backdrop{background:#1c1b1ae6}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -306,7 +350,7 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
 
 <header>
   <div class="hd">
-    <a class="logo" href="#" aria-label="feyzasentürk, ana sayfa"><img src="img/logo-white.png" alt="feyzasentürk" width="640" height="119"><small>Textile and Fashion Designer</small></a>
+    <a class="logo" href="#" aria-label="feyzasentürk, ana sayfa"><img src="img/logo-black.png" alt="feyzasentürk" width="640" height="119"><small>Textile and Fashion Designer</small></a>
     <button id="mb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     <nav id="nav" aria-label="Ana menü">
       <a href="#" data-v="home">Ana Sayfa</a>
@@ -440,7 +484,7 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
     <div class="wrap contact">
       <div>
         <h2>Kursa kayıt ol</h2>
-        <p class="dk-lead" style="color:#fff">Formu doldurun, "WhatsApp'tan gönder"e basın. Kayıt mesajınız hazır olarak açılır, göndermeniz yeterli.</p>
+        <p class="dk-lead">Formu doldurun, "WhatsApp'tan gönder"e basın. Kayıt mesajınız hazır olarak açılır, göndermeniz yeterli.</p>
         <ul class="info">
           <li><small>Grup dersleri</small><b>Ayda 4 ders · 3 saat</b></li>
           <li><small>Ders saatleri</small><b>10:00–13:00 veya 14:00–17:00</b></li>
@@ -738,7 +782,7 @@ footer,:root[data-theme=dark] footer{background:#000;border-top:1px solid #fffff
   <div class="wrap">
     <div class="ft">
       <div>
-        <a class="logo" href="#" aria-label="feyzasentürk, ana sayfa"><img src="img/logo-white.png" alt="feyzasentürk" width="640" height="119"><small>Textile and Fashion Designer</small></a>
+        <a class="logo" href="#" aria-label="feyzasentürk, ana sayfa"><img src="img/logo-black.png" alt="feyzasentürk" width="640" height="119"><small>Textile and Fashion Designer</small></a>
         <p style="margin-top:16px">Tekstil, moda, sanat ve teknolojinin kesişiminde çalışan disiplinlerarası bir tasarımcıyım.</p>
       </div>
       <div>
@@ -813,7 +857,7 @@ for(const a of $$('[data-j]')) a.addEventListener('click',e=>{e.preventDefault()
   if(!$('#k-kvkk').checked){n.textContent='Devam etmek için onay kutusunu işaretleyin.';return}
   const t=`Merhaba, kursa kayıt olmak istiyorum.\n\nAd Soyad: ${v('k-ad')}\nTelefon: ${v('k-tel')}\nKurs: ${v('k-kurs')}\nBaşlangıç: ${v('k-ay')}`+(v('k-not')?`\nNot: ${v('k-not')}`:'');
   const url='https://wa.me/905516313863?text='+encodeURIComponent(t);
-  n.innerHTML='WhatsApp açılıyor. Açılmazsa <a href="'+url+'" target="_blank" rel="noopener" style="color:#fff">buraya dokunun</a>.';
+  n.innerHTML='WhatsApp açılıyor. Açılmazsa <a href="'+url+'" target="_blank" rel="noopener" style="color:inherit">buraya dokunun</a>.';
   location.href=url;});}
 
 // hamburger
