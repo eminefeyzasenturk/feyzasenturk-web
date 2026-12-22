@@ -359,6 +359,12 @@ footer,:root[data-theme=dark] footer{background:var(--tint);color:var(--soft);bo
 .fy-gal .big{grid-column:1/-1;aspect-ratio:4/3}
 .fy-gal .big img{object-position:50% 12%}
 @media(max-width:820px){.fy-in{grid-template-columns:1fr}}
+header.open #nav{display:grid!important;grid-template-columns:1fr;align-content:start;column-gap:clamp(32px,6vw,96px);row-gap:28px}
+@media(min-width:820px){header.open #nav{grid-template-columns:1.3fr 1fr}}
+.ncol{display:flex;flex-direction:column}
+.nh{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 4px}
+.ncol+.ncol a{font-size:clamp(22px,2.8vw,32px)!important}
+@media(max-width:819px){header.open #nav{row-gap:20px;padding-top:16px}#nav a{font-size:24px;padding:9px 0}.ncol+.ncol a{font-size:20px!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -369,16 +375,22 @@ footer,:root[data-theme=dark] footer{background:var(--tint);color:var(--soft);bo
     <a class="logo" href="#" aria-label="feyzasentürk, ana sayfa"><img src="img/logo-black.png" alt="feyzasentürk" width="640" height="119"><small>Textile and Fashion Designer</small></a>
     <button id="mb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     <nav id="nav" aria-label="Ana menü">
+      <div class="ncol"><p class="nh">Sayfalar</p>
       <a href="#" data-v="home">Ana Sayfa</a>
       <a href="#projeler" data-v="projeler">Projeler</a>
       <a href="#sanat" data-v="sanat">Sanat</a>
-      <a href="#atolye" data-v="atolye">Atölye</a>
       <a href="#akademik" data-v="akademik">Akademik</a>
       <a href="#giyilebilir-teknolojiler" data-v="giyilebilir-teknolojiler">Giyilebilir Teknolojiler</a>
-      <a href="#feyora" data-v="feyora">Feyora</a>
       <a href="#kose-yazilari" data-v="kose-yazilari">Köşe Yazıları</a>
       <a href="#hakkimizda" data-v="hakkimizda">Hakkımızda</a>
       <a href="#iletisim" data-v="iletisim">İletişim</a>
+      </div>
+      <div class="ncol"><p class="nh">Markalar</p>
+      <a href="#dokukod" data-v="dokukod">Dokukod Anonim Şirketi</a>
+      <a href="#thermora" data-v="thermora">Thermora Smart Heat</a>
+      <a href="#feyora" data-v="feyora">Feyora Lunch Bag</a>
+      <a href="#atolye" data-v="atolye">Feyza Şentürk Akademi</a>
+      </div>
     </nav>
   </div>
 </header>
@@ -398,8 +410,8 @@ footer,:root[data-theme=dark] footer{background:var(--tint);color:var(--soft);bo
         </div>
         <div class="paths">
           <a href="#projeler"><small>Tasarım ve sanat</small><b>Koleksiyonlar, dokuma ve sanat çalışmaları</b><span>Projeleri gör →</span></a>
-          <a href="#atolye"><small>Eğitim</small><b>Feyza Şentürk Akademi'de dikiş, moda ve tasarım dersleri</b><span>Atölyeyi gör →</span></a>
-          <a href="#giyilebilir-teknolojiler"><small>Giyilebilir teknoloji</small><b>Dokukod ve Thermora akıllı ısıtma çantası</b><span>Girişimi gör →</span></a>
+          <a href="#atolye"><small>Eğitim</small><b>Feyza Şentürk Akademi'de dikiş, moda ve tasarım dersleri</b><span>Akademiyi gör →</span></a>
+          <a href="#dokukod"><small>Girişim</small><b>Dokukod ve Thermora akıllı ısıtma çantası</b><span>Girişimi gör →</span></a>
         </div>
       </div>
     </div>
@@ -473,7 +485,7 @@ footer,:root[data-theme=dark] footer{background:var(--tint);color:var(--soft);bo
 
 <!-- ============ ATÖLYE ============ -->
 <section class="view" id="v-atolye">
-  <div class="band co ph"><div class="wrap"><h1>Atölye</h1></div></div>
+  <div class="band co ph"><div class="wrap"><h1>Akademi</h1></div></div>
   <div class="band ak-band">
     <div class="wrap dk-in">
       <div>
@@ -579,6 +591,29 @@ footer,:root[data-theme=dark] footer{background:var(--tint);color:var(--soft);bo
 <!-- ============ GİYİLEBİLİR TEKNOLOJİLER ============ -->
 <section class="view" id="v-giyilebilir-teknolojiler">
   <div class="band co ph"><div class="wrap"><h1>Giyilebilir Teknolojiler</h1></div></div>
+  <div class="band"><div class="wrap">
+    <article class="work flip">
+      <div class="txt">
+        <h3>WARM Teknoloji</h3>
+        <p>WARM Teknoloji'de görev aldığım süreçte, ürün tasarım ve geliştirme aşamalarında aktif rol aldım. Bu çalışma kapsamında kullanıcı ihtiyaçları doğrultusunda ürünün formu, cep detayları, malzeme seçimleri ve teknik özellikleri üzerine araştırmalar ve tasarım geliştirmeleri gerçekleştirdim.</p>
+        <p>Tasarım süreci; fikir geliştirme, teknik çizim, malzeme ve renk alternatiflerinin belirlenmesi ile üretime yönelik detayların oluşturulmasını kapsadı. İşlevsellik ve kullanıcı deneyimini merkeze alan bu çalışma, tasarımın fikir aşamasından ürün geliştirme sürecine kadar aktif olarak yer aldığım projelerden biridir.</p>
+      </div>
+      <div class="gal one" data-g="60" data-t="WARM Teknoloji"></div>
+    </article>
+    <article class="work">
+      <div class="txt">
+        <h3>KETENSENCE</h3>
+        <p>KETENSENCE, masa başında uzun süre çalışan kullanıcıların oturma alışkanlıklarını desteklemeyi amaçlayan sürdürülebilir bir akıllı tekstil projesidir. Doğal ve nefes alabilen keten kumaş, esnek biyosensörler ve mikrodenetleyici tabanlı bir sistemle bir araya getirilerek kullanıcının oturma süresini ve hareket alışkanlıklarını takip eden bir deneyim tasarlanmıştır.</p>
+        <p>Proje sürecinde sürdürülebilir malzeme seçimi, sensörlerin tekstil yüzeyine entegrasyonu ve kullanıcıya geri bildirim sağlayan mobil uygulama deneyimi birlikte ele alınmıştır. KETENSENCE, geleneksel tekstil malzemelerini güncel teknolojiyle buluşturarak konfor, farkındalık ve sürdürülebilirliği bir araya getiren disiplinlerarası bir tasarım yaklaşımı sunar.</p>
+      </div>
+      <div class="gal one" data-g="62" data-t="KETENSENCE"></div>
+    </article>
+  </div></div>
+</section>
+
+<!-- ============ KÖŞE YAZILARI ============ -->
+<section class="view" id="v-dokukod">
+  <div class="band co ph"><div class="wrap"><h1>Dokukod</h1></div></div>
   <div class="band dk">
     <div class="wrap dk-in">
       <div>
@@ -589,11 +624,15 @@ footer,:root[data-theme=dark] footer{background:var(--tint);color:var(--soft);bo
         <p>Dokukod Giyilebilir Teknolojiler A.Ş., ısıtma, sensör ve batarya teknolojilerini tekstil ürünlerine yerleştirerek güvenli ve sertifikalı akıllı ürünler geliştirir. İlk ürünümüz Thermora: bebek mamasını ve yemeği, prize gerek kalmadan doğru sıcaklıkta ısıtan, şarj edilebilir bir taşıma çantası.</p>
         <div class="btns">
           <a class="btn dark" href="https://www.dokukod.com" target="_blank" rel="noopener">dokukod.com ↗</a>
+          <a class="btn ghost2" href="#thermora">Thermora Smart Heat →</a>
         </div>
       </div>
       <a class="dk-img" href="https://www.dokukod.com" target="_blank" rel="noopener"><img src="img/thermora-t1.jpeg" alt="Thermora akıllı ısıtma çantası, konsept görsel" loading="lazy"></a>
     </div>
   </div>
+</section>
+<section class="view" id="v-thermora">
+  <div class="band co ph"><div class="wrap"><h1>Thermora</h1></div></div>
   <div class="band"><div class="wrap">
     <article class="thermo">
       <div class="th-head">
@@ -616,26 +655,8 @@ footer,:root[data-theme=dark] footer{background:var(--tint);color:var(--soft);bo
 
       <p class="fine">Konsept görseller · ürün prototip aşamasında</p>
     </article>
-    <article class="work flip">
-      <div class="txt">
-        <h3>WARM Teknoloji</h3>
-        <p>WARM Teknoloji'de görev aldığım süreçte, ürün tasarım ve geliştirme aşamalarında aktif rol aldım. Bu çalışma kapsamında kullanıcı ihtiyaçları doğrultusunda ürünün formu, cep detayları, malzeme seçimleri ve teknik özellikleri üzerine araştırmalar ve tasarım geliştirmeleri gerçekleştirdim.</p>
-        <p>Tasarım süreci; fikir geliştirme, teknik çizim, malzeme ve renk alternatiflerinin belirlenmesi ile üretime yönelik detayların oluşturulmasını kapsadı. İşlevsellik ve kullanıcı deneyimini merkeze alan bu çalışma, tasarımın fikir aşamasından ürün geliştirme sürecine kadar aktif olarak yer aldığım projelerden biridir.</p>
-      </div>
-      <div class="gal one" data-g="60" data-t="WARM Teknoloji"></div>
-    </article>
-    <article class="work">
-      <div class="txt">
-        <h3>KETENSENCE</h3>
-        <p>KETENSENCE, masa başında uzun süre çalışan kullanıcıların oturma alışkanlıklarını desteklemeyi amaçlayan sürdürülebilir bir akıllı tekstil projesidir. Doğal ve nefes alabilen keten kumaş, esnek biyosensörler ve mikrodenetleyici tabanlı bir sistemle bir araya getirilerek kullanıcının oturma süresini ve hareket alışkanlıklarını takip eden bir deneyim tasarlanmıştır.</p>
-        <p>Proje sürecinde sürdürülebilir malzeme seçimi, sensörlerin tekstil yüzeyine entegrasyonu ve kullanıcıya geri bildirim sağlayan mobil uygulama deneyimi birlikte ele alınmıştır. KETENSENCE, geleneksel tekstil malzemelerini güncel teknolojiyle buluşturarak konfor, farkındalık ve sürdürülebilirliği bir araya getiren disiplinlerarası bir tasarım yaklaşımı sunar.</p>
-      </div>
-      <div class="gal one" data-g="62" data-t="KETENSENCE"></div>
-    </article>
   </div></div>
 </section>
-
-<!-- ============ KÖŞE YAZILARI ============ -->
 <section class="view" id="v-feyora">
   <div class="band co ph"><div class="wrap"><h1>Feyora</h1></div></div>
   <div class="band"><div class="wrap">
