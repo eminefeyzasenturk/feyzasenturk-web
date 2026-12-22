@@ -395,6 +395,19 @@ header.open #nav{display:grid!important;grid-template-columns:1fr;align-content:
 .strip{margin-bottom:0}
 #v-home>.band.co:first-child{padding-bottom:clamp(28px,4vw,56px)}
 .paths span{color:var(--ac)}
+/* haki yeşili vurgular */
+:root{--kh:#6b6e3c;--kh-d:#55582e;--kh-l:#eef0e3}
+.btn,.btn.dark{background:var(--kh);border-color:var(--kh);color:#fff}
+.btn:hover,.btn.dark:hover{background:var(--kh-d);border-color:var(--kh-d);color:#fff}
+.btn.ghost:hover,.btn.ghost2:hover{background:var(--kh);border-color:var(--kh);color:#fff}
+.band.co,footer,:root[data-theme=dark] footer{background:var(--kh-l)}
+.kicker,.nh{color:var(--kh)}
+.sa:hover,.pf-b:hover,.toc a:hover{background:var(--kh);border-color:var(--kh);color:#fff}
+.paths a:hover{border-color:var(--kh)}
+.tags span{border-color:#d6d9c2;color:var(--kh-d)}
+.addr,.modes div{background:var(--kh-l)}
+#nav a:hover{color:var(--kh)!important}
+.chk input{accent-color:var(--kh)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
