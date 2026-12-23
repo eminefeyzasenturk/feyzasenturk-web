@@ -30,6 +30,9 @@ header.top{background:var(--bg);color:var(--ink);padding:calc(16px + env(safe-ar
 .tl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
 .tl h1{font-size:clamp(28px,4vw,40px)}
 .tl p{margin:4px 0 0;color:var(--mut)}
+.tabs{display:inline-flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px;margin-top:18px}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:8px 20px;min-height:44px;font-weight:700;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0002}
 .months{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .months button{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:600}
 .months button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -132,6 +135,7 @@ textarea{min-height:120px;resize:vertical}
       <div><h1>Kurs takibi</h1><p>Gruplar, dersler ve ödemeler</p></div>
       <button class="btn" id="newG" type="button">+ Yeni grup</button>
     </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Ders türü"><button type="button" role="tab" data-t="grup" aria-selected="true">Gruplar</button><button type="button" role="tab" data-t="ozel" aria-selected="false">Özel dersler</button></div>
     <div class="months" id="months" role="group" aria-label="Dönem"></div>
     <div class="figs" id="figs">
       <div><small>Beklenen</small><b>—</b></div><div><small>Tahsil edilen</small><b>—</b></div><div class="red"><small>Kalan</small><b>—</b></div><div><small>Ödemeyen</small><b>—</b></div><div class="red"><small>Telafi bekleyen</small><b>—</b></div>
@@ -150,6 +154,10 @@ textarea{min-height:120px;resize:vertical}
 <dialog id="dlg">
   <form id="gf" method="dialog">
     <h2 id="dlgT">Yeni grup</h2>
+    <div class="row" id="fOz" hidden>
+      <label>Öğrenci adı<input id="fSn" autocomplete="off"></label>
+      <label>Telefon<input id="fSp" inputmode="tel" autocomplete="off"></label>
+    </div>
     <label>Kurs adı<input id="fName" value="Pratik Dikiş" required></label>
     <div class="row">
       <label>İlk ders tarihi<input id="fStart" type="date" required></label>
@@ -226,17 +234,20 @@ const parseDates=t=>t.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>{
 const fmtTR=s=>{const d=pd(s);return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
 
 let attCtx=null,attSt=null;
+let tab=localStorage.getItem('kursTab')==='ozel'?'ozel':'grup';
+const isOz=g=>g.kind==='ozel';
+const inTab=g=>tab==='ozel'?isOz(g):!isOz(g);
 let db=null, G=new Map(), S=new Map(), month=null, gotG=false, gotS=false, editId=null, bulkG=null, armed=null;
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
 
-const gTitle=g=>{const d=g.dates?.[0];return d?`${GUN[pd(d).getDay()]} ${g.t1}–${g.t2}`:g.name};
+const gTitle=g=>{const d=g.dates?.[0],w=d?`${GUN[pd(d).getDay()]} ${g.t1}–${g.t2}`:g.name;if(!isOz(g))return w;const n=[...S.values()].find(x=>x.gid===g.id)?.name;return n?`${n} · ${w}`:w};
 const gMonth=g=>g.dates?.length?mk(g.dates[0]):'';
 const studentsOf=id=>[...S.values()].filter(s=>s.gid===id).sort((a,b)=>(a.created||0)-(b.created||0)||a.name.localeCompare(b.name,'tr'));
 
 function pickMonth(){
-  const ks=[...new Set([...G.values()].map(gMonth).filter(Boolean))].sort();
+  const ks=[...new Set([...G.values()].filter(inTab).map(gMonth).filter(Boolean))].sort();
   if(month&&ks.includes(month))return ks;
-  const cur=[...G.values()].filter(g=>g.dates?.length&&g.dates[g.dates.length-1]>=today).map(gMonth).sort();
+  const cur=[...G.values()].filter(inTab).filter(g=>g.dates?.length&&g.dates[g.dates.length-1]>=today).map(gMonth).sort();
   month=cur[0]||ks[ks.length-1]||null;return ks;
 }
 
@@ -244,7 +255,9 @@ function render(){
   if(!gotG||!gotS)return;
   const ks=pickMonth();
   $('#months').innerHTML=ks.map(k=>`<button type="button" data-m="${esc(k)}" aria-pressed="${k===month}">${esc(mLabel(k))}</button>`).join('');
-  const gs=[...G.values()].filter(g=>gMonth(g)===month).sort((a,b)=>(a.dates[0]||'').localeCompare(b.dates[0]||'')||a.t1.localeCompare(b.t1));
+  document.querySelectorAll('#tabs [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  $('#newG').textContent=tab==='ozel'?'+ Yeni özel ders':'+ Yeni grup';
+  const gs=[...G.values()].filter(inTab).filter(g=>gMonth(g)===month).sort((a,b)=>(a.dates[0]||'').localeCompare(b.dates[0]||'')||a.t1.localeCompare(b.t1));
   let exp=0,got=0,unpaid=0;
   const tfl=[];
   gs.forEach(g=>studentsOf(g.id).forEach(s=>{exp+=+g.fee||0;if(s.paid)got+=+g.fee||0;else unpaid++;
@@ -260,18 +273,18 @@ function render(){
   S.forEach(s=>Object.values(s.att||{}).forEach(a=>{if(a?.st==='yok'&&a.td>=today&&a.td<=endS){const g=G.get(s.gid);if(g)up.push([a.td,{t1:'',t2:'',tf:s.name,id:g.id}])}}));
   up.sort((a,b)=>a[0].localeCompare(b[0])||a[1].t1.localeCompare(b[1].t1));
   const u=$('#up');u.hidden=!up.length;
-  u.innerHTML=up.length?`<h2>Bu hafta</h2>`+up.map(([d,g])=>`<span><b>${esc(d===today?'Bugün':short(d)+' '+GUN[pd(d).getDay()])}</b> · ${g.tf?'Telafi: '+esc(g.tf):esc(g.t1)+'–'+esc(g.t2)+' · '+studentsOf(g.id).length+' kişi'}</span>`).join(''):'';
+  u.innerHTML=up.length?`<h2>Bu hafta</h2>`+up.map(([d,g])=>`<span><b>${esc(d===today?'Bugün':short(d)+' '+GUN[pd(d).getDay()])}</b> · ${g.tf?'Telafi: '+esc(g.tf):esc(g.t1)+'–'+esc(g.t2)+' · '+(isOz(g)?'Özel ders · '+esc(studentsOf(g.id)[0]?.name||''):studentsOf(g.id).length+' kişi')}</span>`).join(''):'';
   $('#status').hidden=true;
-  $('#groups').innerHTML=gs.length?gs.map(card).join(''):`<div class="empty">Henüz grup yok. Üstteki <b>+ Yeni grup</b> ile başlayın.</div>`;
+  $('#groups').innerHTML=gs.length?gs.map(card).join(''):(tab==='ozel'?`<div class="empty">Henüz özel ders yok. Üstteki <b>+ Yeni özel ders</b> ile başlayın.</div>`:`<div class="empty">Henüz grup yok. Üstteki <b>+ Yeni grup</b> ile başlayın.</div>`);
 }
 
 function card(g){
   const st=studentsOf(g.id),done=g.done||[],paid=st.filter(s=>s.paid).length;
   const wa=s=>{let p=String(s.phone||'').replace(/\D/g,'');if(p.startsWith('0'))p='9'+p;else if(p.length===10&&p.startsWith('5'))p='90'+p;if(p.length<11)return '';
-    const t=`Merhaba ${s.name.split(' ')[0]} Hanım, ${AY[pd(g.dates[0]).getMonth()]} dönemi ${g.name} kursu ücreti ${tl(g.fee)}. Ödemenizi yaptıysanız dekontu iletebilir misiniz? Teşekkürler, Feyza Şentürk Akademi`;
+    const t=`Merhaba ${s.name.split(' ')[0]} Hanım, ${AY[pd(g.dates[0]).getMonth()]} dönemi ${g.name} ${isOz(g)?'ücreti':'kursu ücreti'} ${tl(g.fee)}. Ödemenizi yaptıysanız dekontu iletebilir misiniz? Teşekkürler, Feyza Şentürk Akademi`;
     return `https://wa.me/${p}?text=${encodeURIComponent(t)}`};
   return `<article class="g" data-g="${esc(g.id)}">
-  <div class="gh"><h3>${esc(gTitle(g))}</h3><p>${esc(g.name)} · ${esc(mLabel(gMonth(g)))} · kişi başı ${esc(tl(g.fee))}</p>
+  <div class="gh"><h3>${esc(gTitle(g))}</h3><p>${esc(g.name)} · ${esc(mLabel(gMonth(g)))} · ${isOz(g)?`${g.dates.length} ders × ${esc(dur(g))} · aylık ${esc(tl(g.fee))}`:`kişi başı ${esc(tl(g.fee))}`}</p>
     <div class="gs"><span><b>${done.length}/${g.dates.length}</b> ders yapıldı</span><span><b>${paid}/${st.length}</b> ödedi</span>${st.length-paid?`<span class="red">${esc(tl((st.length-paid)*g.fee))} bekleniyor</span>`:''}</div></div>
   <div class="dates" aria-label="Ders tarihleri: yapıldı olarak işaretlemek için dokunun">${g.dates.map((d,i)=>`<button type="button" data-a="lesson" data-d="${esc(d)}" class="${done.includes(d)?'done':''} ${d===today?'today':''}" aria-pressed="${done.includes(d)}">${esc(short(d))}<small>${done.includes(d)?'✓ yapıldı':(i+1)+'. ders'}</small></button>`).join('')}</div>
   <ul class="st">${st.map(s=>{const w=wa(s);return `<li data-s="${esc(s.id)}"><span class="nm">${esc(s.name)}${s.phone?`<span class="ph">${esc(s.phone)}</span>`:''}</span>
@@ -279,17 +292,18 @@ function card(g){
     <span class="mini">${w&&!s.paid?`<a href="${esc(w)}" target="_blank" rel="noopener" title="WhatsApp ile hatırlat" aria-label="${esc(s.name)} için WhatsApp hatırlatması">WA</a>`:''}<button type="button" class="x ${armed===s.id?'arm':''}" data-a="delS" aria-label="${esc(s.name)} kişisini sil">${armed===s.id?'Sil?':'×'}</button></span>
     <span class="att">${g.dates.map(d=>{const a=s.att?.[d]?.st||(done.includes(d)?'geldi':'');const lab={geldi:'✓ geldi',yok:'Gelmedi',tamam:'Telafi ✓'}[a]||'·';
       return `<button type="button" data-a="att" data-d="${esc(d)}" class="${a}" aria-label="${esc(s.name)}, ${esc(short(d))}: ${esc(lab)}">${esc(short(d).replace(/(\S+) (\S{3})\S*/,'$1 $2'))}<small>${esc(lab)}</small></button>`}).join('')}</span></li>`}).join('')}</ul>
-  <div class="add"><input aria-label="Öğrenci adı" placeholder="Öğrenci adı" data-i="n" autocomplete="off"><input aria-label="Telefon" placeholder="Telefon" data-i="p" inputmode="tel" autocomplete="off" style="flex-basis:120px"><button class="btn s" type="button" data-a="addS">Ekle</button><button class="btn s g" type="button" data-a="bulk">Toplu</button></div>
+  ${isOz(g)&&st.length?'':`<div class="add"><input aria-label="Öğrenci adı" placeholder="Öğrenci adı" data-i="n" autocomplete="off"><input aria-label="Telefon" placeholder="Telefon" data-i="p" inputmode="tel" autocomplete="off" style="flex-basis:120px"><button class="btn s" type="button" data-a="addS">Ekle</button><button class="btn s g" type="button" data-a="bulk">Toplu</button></div>`}
   <div class="ga">
     <button class="btn s" type="button" data-a="ics">Takvim dosyası</button>
-    <button class="btn s g" type="button" data-a="msg">Grup mesajı</button>
+    <button class="btn s g" type="button" data-a="msg">${isOz(g)?'Ders mesajı':'Grup mesajı'}</button>
     <button class="btn s g" type="button" data-a="next">Sonraki dönem</button>
     <button class="btn s g" type="button" data-a="edit">Düzenle</button>
-    <button class="btn s g ${armed===g.id?'r':''}" type="button" data-a="delG">${armed===g.id?'Grubu sil?':'Sil'}</button>
+    <button class="btn s g ${armed===g.id?'r':''}" type="button" data-a="delG">${armed===g.id?(isOz(g)?'Dersi sil?':'Grubu sil?'):'Sil'}</button>
   </div></article>`;
 }
 
 async function save(p,fn){try{await fn(db.doc(p))}catch(e){toast(e?.code==='quota_exceeded'?'Kayıt alanı dolu.':'Kaydedilemedi, tekrar deneyin.')}}
+const dur=g=>{const [a,b]=[g.t1,g.t2].map(t=>{const [h,m]=String(t).split(':').map(Number);return h*60+m});const d=b-a;return d>0?(d%60?`${Math.floor(d/60)} sa ${d%60} dk`:`${d/60} saat`):''};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 // ICS
@@ -305,12 +319,13 @@ function ics(g){
   L.push('END:VCALENDAR');return L.join('\r\n');
 }
 function groupMsg(g){
-  return `Merhabalar 🌸\n${AY[pd(g.dates[0]).getMonth()]} dönemi ${g.name} ders günlerimiz (${GUN[pd(g.dates[0]).getDay()]} ${g.t1}–${g.t2}):\n`+
+  return `Merhabalar 🌸\n${AY[pd(g.dates[0]).getMonth()]} dönemi ${g.name} ders günleri (${GUN[pd(g.dates[0]).getDay()]} ${g.t1}–${g.t2}):\n`+
     g.dates.map((d,i)=>`${i+1}. ders: ${short(d)} ${GUN[pd(d).getDay()]}${(g.done||[]).includes(d)?' ✓':''}`).join('\n')+
     `\n\nDönem ücreti ${tl(g.fee)}. Ödeme yapınca dekontu buraya iletebilirsiniz.\nTakvime eklemek için gönderdiğim takvim dosyasına dokunmanız yeterli.\nFeyza Şentürk Akademi`;
 }
 
 // clicks
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||b.dataset.t===tab)return;tab=b.dataset.t;localStorage.setItem('kursTab',tab);month=null;armed=null;render()});
 $('#months').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){month=b.dataset.m;armed=null;render()}});
 $('#groups').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,card=b.closest('[data-g]'),g=G.get(card?.dataset.g);if(!g)return;
@@ -328,9 +343,9 @@ $('#groups').addEventListener('click',async e=>{
     const file=new File([ics(g)],name,{type:'text/calendar'});
     if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Ders takvimi'});return}catch(e){if(e?.name==='AbortError')return}}
     const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Takvim dosyası hazırlandı')}
-  if(a==='msg')showMsg('Grup mesajı',groupMsg(g));
+  if(a==='msg')showMsg(isOz(g)?'Ders mesajı':'Grup mesajı',groupMsg(g));
   if(a==='next'){const last=g.dates[g.dates.length-1],d=pd(last);d.setDate(d.getDate()+7);const nid=newId();
-    const ng={name:g.name,t1:g.t1,t2:g.t2,fee:g.fee,dates:weekly(ds(d),g.dates.length),done:[],created:Date.now()};
+    const ng={...(isOz(g)?{kind:'ozel'}:{}),name:g.name,t1:g.t1,t2:g.t2,fee:g.fee,dates:weekly(ds(d),g.dates.length),done:[],created:Date.now()};
     await save('groups/'+nid,r=>r.set(ng));
     for(const s0 of studentsOf(g.id)){const sid=newId();await save('students/'+sid,r=>r.set({gid:nid,name:s0.name,phone:s0.phone||'',paid:false,created:s0.created||Date.now()}))}
     month=mk(ng.dates[0]);toast('Sonraki dönem oluşturuldu: '+short(ng.dates[0]))}
@@ -359,16 +374,23 @@ $('#bSave').addEventListener('click',async()=>{
 const syncDates=()=>{if(!$('#fStart').value)return;$('#fDates').value=weekly($('#fStart').value,Math.max(1,Math.min(12,+$('#fCount').value||4))).map(fmtTR).join('\n');pv()};
 const pv=()=>{const d=parseDates($('#fDates').value);$('#fPv').textContent=d.length?`${d.length} ders · ${d.map(short).join(', ')}`:'Tarih yok'};
 $('#fStart').addEventListener('change',syncDates);$('#fCount').addEventListener('change',syncDates);$('#fDates').addEventListener('input',pv);
-function openDlg(g){editId=g?.id||null;$('#dlgT').textContent=g?'Grubu düzenle':'Yeni grup';
-  $('#fName').value=g?.name||'Pratik Dikiş';$('#fT1').value=g?.t1||'10:00';$('#fT2').value=g?.t2||'13:00';$('#fFee').value=g?.fee??3500;
+let dlgOz=false;
+const plus3=t=>{const [h,m]=t.split(':').map(Number);const x=Math.min(23*60+59,h*60+m+180);return `${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`};
+$('#fT1').addEventListener('change',()=>{if(dlgOz&&!editId&&$('#fT1').value)$('#fT2').value=plus3($('#fT1').value)});
+function openDlg(g){editId=g?.id||null;dlgOz=g?isOz(g):tab==='ozel';
+  $('#dlgT').textContent=g?(dlgOz?'Özel dersi düzenle':'Grubu düzenle'):(dlgOz?'Yeni özel ders':'Yeni grup');
+  $('#fOz').hidden=!(dlgOz&&!g);$('#fSn').required=dlgOz&&!g;$('#fSn').value='';$('#fSp').value='';
+  $('#fFee').previousSibling.textContent=dlgOz?'Aylık ücret (₺)':'Ücret (₺)';
+  $('#fName').value=g?.name||(dlgOz?'Özel ders':'Pratik Dikiş');$('#fT1').value=g?.t1||'10:00';$('#fT2').value=g?.t2||'13:00';$('#fFee').value=g?.fee??(dlgOz?5000:3500);
   $('#fStart').value=g?.dates?.[0]||'';$('#fCount').value=g?.dates?.length||4;$('#fDates').value=(g?.dates||[]).map(fmtTR).join('\n');pv();$('#dlg').showModal()}
 $('#newG').addEventListener('click',()=>openDlg(null));
 $('#fCancel').addEventListener('click',()=>$('#dlg').close());
 $('#gf').addEventListener('submit',async e=>{e.preventDefault();if(!db){toast('Veriler bağlanmadı');return}
   const dates=parseDates($('#fDates').value);if(!dates.length){toast('En az bir ders tarihi girin');return}
-  const body={name:$('#fName').value.trim()||'Pratik Dikiş',t1:$('#fT1').value,t2:$('#fT2').value,fee:+$('#fFee').value||0,dates};
+  const body={...(dlgOz?{kind:'ozel'}:{}),name:$('#fName').value.trim()||(dlgOz?'Özel ders':'Pratik Dikiş'),t1:$('#fT1').value,t2:$('#fT2').value,fee:+$('#fFee').value||0,dates};
   if(editId){const old=G.get(editId);body.done=(old?.done||[]).filter(d=>dates.includes(d));await save('groups/'+editId,r=>r.update(body))}
-  else{body.done=[];body.created=Date.now();const id=newId();await save('groups/'+id,r=>r.set(body))}
+  else{body.done=[];body.created=Date.now();const id=newId();await save('groups/'+id,r=>r.set(body));
+    if(dlgOz){const sn=$('#fSn').value.trim();if(sn)await save('students/'+newId(),r=>r.set({gid:id,name:sn,phone:$('#fSp').value.trim(),paid:false,created:Date.now()}))}}
   month=mk(dates[0]);$('#dlg').close();render()});
 
 
