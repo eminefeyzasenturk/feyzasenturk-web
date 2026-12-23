@@ -204,6 +204,17 @@ textarea{min-height:120px;resize:vertical}
   </form>
 </dialog>
 
+<dialog id="dlg6">
+  <form method="dialog" id="lsF">
+    <h2 id="dT">Ders</h2>
+    <p class="pv" id="dS"></p>
+    <label>Ders günü<input id="dD" type="date" required></label>
+    <p class="pv" id="dW"></p>
+    <div class="opts"><button type="button" id="dDone" aria-pressed="false">Ders yapıldı</button></div>
+    <div class="fb"><button class="btn g" type="submit">Vazgeç</button><button class="btn" type="button" id="dSave">Kaydet</button></div>
+  </form>
+</dialog>
+
 <dialog id="dlg5">
   <form method="dialog" id="impF">
     <h2>Veri aktar</h2>
@@ -240,7 +251,7 @@ const inTab=g=>tab==='ozel'?isOz(g):!isOz(g);
 let db=null, G=new Map(), S=new Map(), month=null, gotG=false, gotS=false, editId=null, bulkG=null, armed=null;
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
 
-const gTitle=g=>{const d=g.dates?.[0],w=d?`${GUN[pd(d).getDay()]} ${g.t1}–${g.t2}`:g.name;if(!isOz(g))return w;const n=[...S.values()].find(x=>x.gid===g.id)?.name;return n?`${n} · ${w}`:w};
+const gTitle=g=>{const d=g.dates?.[0],w=d?`${GUN[pd(d).getDay()]} ${g.t1}–${g.t2}`:g.name;if(!isOz(g))return w;const n=[...S.values()].find(x=>x.gid===g.id)?.name;return n?`${n} · ${g.t1}–${g.t2}`:w};
 const gMonth=g=>g.dates?.length?mk(g.dates[0]):'';
 const studentsOf=id=>[...S.values()].filter(s=>s.gid===id).sort((a,b)=>(a.created||0)-(b.created||0)||a.name.localeCompare(b.name,'tr'));
 
@@ -265,7 +276,7 @@ function render(){
   const f=$('#figs').querySelectorAll('b');
   f[0].textContent=tl(exp);f[1].textContent=tl(got);f[2].textContent=tl(exp-got);f[3].textContent=unpaid+' kişi';f[4].textContent=tfl.length+' ders';
   const tf=$('#tf');tf.hidden=!tfl.length;
-  tf.innerHTML=tfl.length?`<h2>Telafi bekleyenler</h2><ul>`+tfl.sort((a,b)=>(a.td||'9').localeCompare(b.td||'9')||a.d.localeCompare(b.d)).map(x=>`<li><b>${esc(x.s.name)}</b> · ${esc(gTitle(x.g))} · ${esc(short(x.d))} dersi · ${x.td?'telafi '+esc(short(x.td)+' '+GUN[pd(x.td).getDay()]):'telafi tarihi yok'}</li>`).join('')+'</ul>':'';
+  tf.innerHTML=tfl.length?`<h2>Telafi bekleyenler</h2><ul>`+tfl.sort((a,b)=>(a.td||'9').localeCompare(b.td||'9')||a.d.localeCompare(b.d)).map(x=>`<li><b>${esc(x.s.name)}</b> · ${esc(isOz(x.g)?'Özel ders '+x.g.t1+'–'+x.g.t2:gTitle(x.g))} · ${esc(short(x.d))} dersi · ${x.td?'telafi '+esc(short(x.td)+' '+GUN[pd(x.td).getDay()]):'telafi tarihi yok'}</li>`).join('')+'</ul>':'';
   $('#barI').style.width=(exp?Math.round(got/exp*100):0)+'%';
   // upcoming this week
   const end=new Date();end.setDate(end.getDate()+7);const endS=ds(end);
@@ -286,7 +297,7 @@ function card(g){
   return `<article class="g" data-g="${esc(g.id)}">
   <div class="gh"><h3>${esc(gTitle(g))}</h3><p>${esc(g.name)} · ${esc(mLabel(gMonth(g)))} · ${isOz(g)?`${g.dates.length} ders × ${esc(dur(g))} · aylık ${esc(tl(g.fee))}`:`kişi başı ${esc(tl(g.fee))}`}</p>
     <div class="gs"><span><b>${done.length}/${g.dates.length}</b> ders yapıldı</span><span><b>${paid}/${st.length}</b> ödedi</span>${st.length-paid?`<span class="red">${esc(tl((st.length-paid)*g.fee))} bekleniyor</span>`:''}</div></div>
-  <div class="dates" aria-label="Ders tarihleri: yapıldı olarak işaretlemek için dokunun">${g.dates.map((d,i)=>`<button type="button" data-a="lesson" data-d="${esc(d)}" class="${done.includes(d)?'done':''} ${d===today?'today':''}" aria-pressed="${done.includes(d)}">${esc(short(d))}<small>${done.includes(d)?'✓ yapıldı':(i+1)+'. ders'}</small></button>`).join('')}</div>
+  <div class="dates" aria-label="Ders tarihleri: yapıldı olarak işaretlemek için dokunun">${g.dates.map((d,i)=>`<button type="button" data-a="lesson" data-d="${esc(d)}" class="${done.includes(d)?'done':''} ${d===today?'today':''}" aria-pressed="${done.includes(d)}">${esc(short(d))}<small>${done.includes(d)?'✓ yapıldı':isOz(g)?GUN[pd(d).getDay()]:(i+1)+'. ders'}</small></button>`).join('')}</div>
   <ul class="st">${st.map(s=>{const w=wa(s);return `<li data-s="${esc(s.id)}"><span class="nm">${esc(s.name)}${s.phone?`<span class="ph">${esc(s.phone)}</span>`:''}</span>
     <button type="button" class="pay ${s.paid?'on':''}" data-a="pay" aria-pressed="${!!s.paid}">${s.paid?'Ödedi ✓':'Ödemedi'}</button>
     <span class="mini">${w&&!s.paid?`<a href="${esc(w)}" target="_blank" rel="noopener" title="WhatsApp ile hatırlat" aria-label="${esc(s.name)} için WhatsApp hatırlatması">WA</a>`:''}<button type="button" class="x ${armed===s.id?'arm':''}" data-a="delS" aria-label="${esc(s.name)} kişisini sil">${armed===s.id?'Sil?':'×'}</button></span>
@@ -331,6 +342,7 @@ $('#groups').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,card=b.closest('[data-g]'),g=G.get(card?.dataset.g);if(!g)return;
   const li=b.closest('[data-s]'),s=li&&S.get(li.dataset.s);
   if(a!=='delS'&&a!=='delG')armed=null;
+  if(a==='lesson'&&isOz(g)){openLesson(g,b.dataset.d);return}
   if(a==='lesson'){const d=b.dataset.d,done=new Set(g.done||[]);done.has(d)?done.delete(d):done.add(d);await save('groups/'+g.id,r=>r.update({done:[...done].sort()}))}
   if(a==='pay'&&s){await save('students/'+s.id,r=>r.update({paid:!s.paid,paidAt:s.paid?null:today}))}
   if(a==='delS'&&s){if(armed===s.id){armed=null;await save('students/'+s.id,r=>r.delete());toast(s.name+' silindi')}else{armed=s.id;render()}}
@@ -354,6 +366,22 @@ $('#groups').addEventListener('click',async e=>{
 });
 $('#groups').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.add input')){e.preventDefault();e.target.closest('.add').querySelector('[data-a=addS]').click()}});
 
+let lc=null;
+function openLesson(g,d){lc={gid:g.id,d};const i=g.dates.indexOf(d);$('#dT').textContent=`${i+1}. ders`;
+  $('#dS').textContent=`${gTitle(g)} · şu an ${short(d)} ${GUN[pd(d).getDay()]}. Başka bir güne almak için tarihi değiştirin.`;
+  $('#dD').value=d;dw();$('#dDone').setAttribute('aria-pressed',(g.done||[]).includes(d));$('#dlg6').showModal()}
+const dw=()=>{const v=$('#dD').value;$('#dW').textContent=v?`Yeni gün: ${short(v)} ${GUN[pd(v).getDay()]}`:''};
+$('#dD').addEventListener('input',dw);
+$('#dDone').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+$('#dSave').addEventListener('click',async()=>{const g=lc&&G.get(lc.gid);if(!g)return;const old=lc.d,nd=$('#dD').value;
+  if(!nd){toast('Bir tarih seçin');return}
+  if(nd!==old&&g.dates.includes(nd)){toast('Bu tarihte zaten ders var');return}
+  const isDone=$('#dDone').getAttribute('aria-pressed')==='true';
+  const dates=g.dates.map(x=>x===old?nd:x).sort();const done=new Set((g.done||[]).filter(x=>x!==old));if(isDone)done.add(nd);
+  await save('groups/'+g.id,r=>r.update({dates,done:[...done].sort()}));
+  if(nd!==old)for(const s0 of studentsOf(g.id)){if(!s0.att?.[old])continue;const att={...s0.att};att[nd]=att[old];delete att[old];
+    const {id,...rest}=s0;await save('students/'+s0.id,r=>r.set({...rest,att}))}
+  $('#dlg6').close();month=mk(dates[0]);toast(nd!==old?`Ders ${short(nd)} ${GUN[pd(nd).getDay()]} gününe alındı`:'Kaydedildi')});
 function markOpts(){document.querySelectorAll('#dlg4 [data-st]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.st===attSt))}
 document.querySelector('#dlg4 .opts').addEventListener('click',e=>{const x=e.target.closest('[data-st]');if(x){attSt=x.dataset.st;markOpts()}});
 $('#aSave').addEventListener('click',async()=>{if(!attCtx||!attSt){toast('Bir durum seçin');return}
