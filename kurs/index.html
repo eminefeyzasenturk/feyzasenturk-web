@@ -117,12 +117,12 @@ textarea{min-height:120px;resize:vertical}
 </head>
 <body>
 <div id="login" hidden>
-  <form id="lf">
+  <form id="lf" action="#" method="post">
     <img src="logo.png" alt="feyzasentürk" width="560" height="104">
     <h1>Kurs takibi</h1>
     <p>Feyza Şentürk Akademi</p>
-    <label>E-posta<input id="lEmail" type="email" autocomplete="username" inputmode="email" required></label>
-    <label>Şifre<input id="lPass" type="password" autocomplete="current-password" required></label>
+    <label>E-posta<input id="lEmail" name="email" type="email" autocomplete="username" inputmode="email" required></label>
+    <label>Şifre<input id="lPass" name="password" type="password" autocomplete="current-password" required></label>
     <button class="btn" type="submit" id="lBtn">Giriş yap</button>
     <p id="lMsg" role="status" aria-live="polite"></p>
     <button class="lk" type="button" id="lReset">Şifremi unuttum</button>
@@ -396,7 +396,9 @@ $('#gf').addEventListener('submit',async e=>{e.preventDefault();if(!db){toast('V
 
 // firebase
 const app=F.initializeApp({apiKey:"AIzaSyDcJMwSRTSg9y1kTwZ5dxxoB20D393mwtg",authDomain:"feyzasenturk-kurs.firebaseapp.com",projectId:"feyzasenturk-kurs",storageBucket:"feyzasenturk-kurs.firebasestorage.app",messagingSenderId:"301208522989",appId:"1:301208522989:web:0f3733a4628b46d9217ce4"});
-const auth=F.initializeAuth?F.getAuth(app):F.getAuth(app);F.setPersistence(auth,F.browserLocalPersistence).catch(()=>{});
+const auth=F.getAuth(app);
+try{navigator.storage?.persist?.()}catch(_){}
+const EK='kursEmail';try{const m=localStorage.getItem(EK);if(m)$('#lEmail').value=m}catch(_){}
 let fs;try{fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(_){fs=F.initializeFirestore(app,{})}
 const ref=p=>F.doc(fs,...p.split('/'));
 db={doc:p=>({set:d=>F.setDoc(ref(p),d),delete:()=>F.deleteDoc(ref(p)),
@@ -409,7 +411,7 @@ const start=()=>{const timer=setTimeout(()=>{if(!gotG||!gotS){$('#status').hidde
 F.onAuthStateChanged(auth,u=>{if(u){$('#login').hidden=true;if(!unsub.length)start()}else{unsub.forEach(f=>f());unsub=[];gotG=gotS=false;G=new Map();S=new Map();$('#groups').innerHTML='';$('#status').hidden=false;$('#status').textContent='Veriler yükleniyor…';$('#login').hidden=false}});
 const ERR={'auth/invalid-credential':'E-posta ya da şifre yanlış.','auth/wrong-password':'Şifre yanlış.','auth/user-not-found':'Bu e-posta ile kullanıcı yok.','auth/too-many-requests':'Çok fazla deneme yapıldı. Biraz bekleyin.','auth/network-request-failed':'İnternet bağlantısı yok.'};
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();$('#lMsg').textContent='Giriş yapılıyor…';$('#lBtn').disabled=true;
-  try{await F.setPersistence(auth,F.browserLocalPersistence);await F.signInWithEmailAndPassword(auth,$('#lEmail').value.trim(),$('#lPass').value);$('#lPass').value='';$('#lMsg').textContent=''}
+  try{const m=$('#lEmail').value.trim();await F.signInWithEmailAndPassword(auth,m,$('#lPass').value);try{localStorage.setItem(EK,m)}catch(_){}$('#lPass').value='';$('#lMsg').textContent=''}
   catch(err){$('#lMsg').textContent=ERR[err?.code]||'Giriş yapılamadı.'}finally{$('#lBtn').disabled=false}});
 $('#lReset').addEventListener('click',async()=>{const m=$('#lEmail').value.trim();if(!m){$('#lMsg').textContent='Önce e-postanızı yazın.';return}
   try{await F.sendPasswordResetEmail(auth,m);$('#lMsg').textContent='Şifre yenileme bağlantısı e-postanıza gönderildi.'}catch(_){$('#lMsg').textContent='Gönderilemedi. E-postayı kontrol edin.'}});
