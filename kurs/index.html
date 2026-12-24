@@ -305,7 +305,8 @@ function card(g){
       return `<button type="button" data-a="att" data-d="${esc(d)}" class="${a}" aria-label="${esc(s.name)}, ${esc(short(d))}: ${esc(lab)}">${esc(short(d).replace(/(\S+) (\S{3})\S*/,'$1 $2'))}<small>${esc(lab)}</small></button>`}).join('')}</span></li>`}).join('')}</ul>
   ${isOz(g)&&st.length?'':`<div class="add"><input aria-label="Öğrenci adı" placeholder="Öğrenci adı" data-i="n" autocomplete="off"><input aria-label="Telefon" placeholder="Telefon" data-i="p" inputmode="tel" autocomplete="off" style="flex-basis:120px"><button class="btn s" type="button" data-a="addS">Ekle</button><button class="btn s g" type="button" data-a="bulk">Toplu</button></div>`}
   <div class="ga">
-    <button class="btn s" type="button" data-a="ics">Takvim dosyası</button>
+    <button class="btn s" type="button" data-a="cal">Takvim linki</button>
+    <button class="btn s g" type="button" data-a="ics">Takvim dosyası</button>
     <button class="btn s g" type="button" data-a="msg">${isOz(g)?'Ders mesajı':'Grup mesajı'}</button>
     <button class="btn s g" type="button" data-a="next">Sonraki dönem</button>
     <button class="btn s g" type="button" data-a="edit">Düzenle</button>
@@ -329,10 +330,11 @@ function ics(g){
     'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Ders hatırlatma','TRIGGER:-PT2H','END:VALARM','END:VEVENT'));
   L.push('END:VCALENDAR');return L.join('\r\n');
 }
+const calLink=g=>location.origin+'/kurs/takvim.html'+'#'+new URLSearchParams({n:g.name,s:g.t1.replace(':',''),e:g.t2.replace(':',''),d:g.dates.map(d=>d.replace(/-/g,'')).join('.')}).toString();
 function groupMsg(g){
   return `Merhabalar 🌸\n${AY[pd(g.dates[0]).getMonth()]} dönemi ${g.name} ders günleri (${GUN[pd(g.dates[0]).getDay()]} ${g.t1}–${g.t2}):\n`+
     g.dates.map((d,i)=>`${i+1}. ders: ${short(d)} ${GUN[pd(d).getDay()]}${(g.done||[]).includes(d)?' ✓':''}`).join('\n')+
-    `\n\nDönem ücreti ${tl(g.fee)}. Ödeme yapınca dekontu buraya iletebilirsiniz.\nTakvime eklemek için gönderdiğim takvim dosyasına dokunmanız yeterli.\nFeyza Şentürk Akademi`;
+    `\n\nDönem ücreti ${tl(g.fee)}. Ödeme yapınca dekontu buraya iletebilirsiniz.\nDers günlerini telefonunuzun takvimine eklemek için bu bağlantıya dokunun:\n${calLink(g)}\nFeyza Şentürk Akademi`;
 }
 
 // clicks
@@ -355,6 +357,7 @@ $('#groups').addEventListener('click',async e=>{
     const file=new File([ics(g)],name,{type:'text/calendar'});
     if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Ders takvimi'});return}catch(e){if(e?.name==='AbortError')return}}
     const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Takvim dosyası hazırlandı')}
+  if(a==='cal')showMsg('Takvim linki',`${g.name} ders günlerini takviminize eklemek için bu bağlantıya dokunun:\n${calLink(g)}\n\nFeyza Şentürk Akademi`);
   if(a==='msg')showMsg(isOz(g)?'Ders mesajı':'Grup mesajı',groupMsg(g));
   if(a==='next'){const last=g.dates[g.dates.length-1],d=pd(last);d.setDate(d.getDate()+7);const nid=newId();
     const ng={...(isOz(g)?{kind:'ozel'}:{}),name:g.name,t1:g.t1,t2:g.t2,fee:g.fee,dates:weekly(ds(d),g.dates.length),done:[],created:Date.now()};
